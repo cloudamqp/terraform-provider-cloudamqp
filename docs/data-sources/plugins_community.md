@@ -38,8 +38,8 @@ ___
 
 The `plugins` block consists of
 
-* `name`        - The name of the plugin.
-* `require`     - Min. required Rabbit MQ version to be used.
+* `name`        - The type of the recipient.
+* `require`     - Min. required RabbitMQ version to be used.
 * `description` - Description of what the plugin does.
 
 ## Dependency
