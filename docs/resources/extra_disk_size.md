@@ -238,7 +238,7 @@ The `nodes` block consists of
 
 ## Dependency
 
-This data source depends on CloudAMQP instance identifier, `cloudamqp_instance.instance.id`.
+This resource depends on CloudAMQP instance identifier, `cloudamqp_instance.instance.id`.
 
 ## Import
 
