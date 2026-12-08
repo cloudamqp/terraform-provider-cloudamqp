@@ -3,7 +3,7 @@ GOFMT_FILES?=$$(find . -name '*.go')
 build: terraform-provider-cloudamqp
 
 tools:
-	go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+	go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8
 
 terraform-provider-cloudamqp:
 	go build -o terraform-provider-cloudamqp
