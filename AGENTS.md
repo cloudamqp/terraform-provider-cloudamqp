@@ -147,6 +147,13 @@ func (api *API) CreateVPC(ctx context.Context, params model.VpcRequest) (model.V
 * Return early on diagnostic errors
 * Keep methods focused and single-purpose
 
+## VCR cassettes
+
+* See "VCR Testing" in README.md for the record and replay commands
+* Recording needs `CLOUDAMQP_RECORD=1`, `CLOUDAMQP_APIKEY` and `CLOUDAMQP_BASEURL`, for example a local API. Replay needs no credentials
+* The save hook in `cloudamqp/provider_test.go` sanitizes secrets before a cassette is written. Add new secret fields there, do not edit cassettes by hand
+* After sanitizing, `content_length` and `Content-Length` can differ from the body length. This is expected, the provider does not depend on them
+
 ## Changelog
 
 * Section Headers (in order):
