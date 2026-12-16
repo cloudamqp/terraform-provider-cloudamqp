@@ -338,7 +338,7 @@ interactions:
         trailer: {}
         content_length: 246
         uncompressed: false
-        body: '{"id":20,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"2b9bf0ca-1541-40e6-998e-d7f47da7901e","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd"}'
+        body: '{"id":20,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"REDACTED","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -389,7 +389,7 @@ interactions:
         trailer: {}
         content_length: 759
         uncompressed: false
-        body: '{"id":20,"name":"TestAccExtraDiskSize_Azure_Basic","plan":"bunny-1","region":"azure-arm::eastus","tags":["terraform"],"providerid":"85f2abf0-095d-4357-b121-fa9dc2358dfa","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","ready":true,"apikey":"2b9bf0ca-1541-40e6-998e-d7f47da7901e","backend":"rabbitmq","nodes":1,"urls":{"external":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","internal":"amqp://cpxwqscd:***@dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com/cpxwqscd"},"rmq_version":"3.13.2","hostname_external":"dev-peppy-red-fly.rmq3.dev.cloudamqp.com","hostname_internal":"dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":20,"name":"TestAccExtraDiskSize_Azure_Basic","plan":"bunny-1","region":"azure-arm::eastus","tags":["terraform"],"providerid":"85f2abf0-095d-4357-b121-fa9dc2358dfa","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"urls":{"external":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","internal":"amqp://cpxwqscd:***@dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com/cpxwqscd"},"rmq_version":"3.13.2","hostname_external":"dev-peppy-red-fly.rmq3.dev.cloudamqp.com","hostname_internal":"dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -440,7 +440,7 @@ interactions:
         trailer: {}
         content_length: 759
         uncompressed: false
-        body: '{"id":20,"name":"TestAccExtraDiskSize_Azure_Basic","plan":"bunny-1","region":"azure-arm::eastus","tags":["terraform"],"providerid":"85f2abf0-095d-4357-b121-fa9dc2358dfa","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","ready":true,"apikey":"2b9bf0ca-1541-40e6-998e-d7f47da7901e","backend":"rabbitmq","nodes":1,"urls":{"external":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","internal":"amqp://cpxwqscd:***@dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com/cpxwqscd"},"rmq_version":"3.13.2","hostname_external":"dev-peppy-red-fly.rmq3.dev.cloudamqp.com","hostname_internal":"dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":20,"name":"TestAccExtraDiskSize_Azure_Basic","plan":"bunny-1","region":"azure-arm::eastus","tags":["terraform"],"providerid":"85f2abf0-095d-4357-b121-fa9dc2358dfa","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"urls":{"external":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","internal":"amqp://cpxwqscd:***@dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com/cpxwqscd"},"rmq_version":"3.13.2","hostname_external":"dev-peppy-red-fly.rmq3.dev.cloudamqp.com","hostname_internal":"dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -749,7 +749,7 @@ interactions:
         trailer: {}
         content_length: 759
         uncompressed: false
-        body: '{"id":20,"name":"TestAccExtraDiskSize_Azure_Basic","plan":"bunny-1","region":"azure-arm::eastus","tags":["terraform"],"providerid":"85f2abf0-095d-4357-b121-fa9dc2358dfa","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","ready":true,"apikey":"2b9bf0ca-1541-40e6-998e-d7f47da7901e","backend":"rabbitmq","nodes":1,"urls":{"external":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","internal":"amqp://cpxwqscd:***@dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com/cpxwqscd"},"rmq_version":"3.13.2","hostname_external":"dev-peppy-red-fly.rmq3.dev.cloudamqp.com","hostname_internal":"dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":20,"name":"TestAccExtraDiskSize_Azure_Basic","plan":"bunny-1","region":"azure-arm::eastus","tags":["terraform"],"providerid":"85f2abf0-095d-4357-b121-fa9dc2358dfa","url":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"urls":{"external":"amqps://cpxwqscd:***@dev-peppy-red-fly.rmq3.dev.cloudamqp.com/cpxwqscd","internal":"amqp://cpxwqscd:***@dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com/cpxwqscd"},"rmq_version":"3.13.2","hostname_external":"dev-peppy-red-fly.rmq3.dev.cloudamqp.com","hostname_internal":"dev-peppy-red-fly.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache

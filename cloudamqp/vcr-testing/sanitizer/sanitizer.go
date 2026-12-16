@@ -3,6 +3,7 @@ package sanitizer
 import (
 	"fmt"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"github.com/tidwall/gjson"
@@ -14,6 +15,13 @@ func FilterSensitiveData(jsonBody, value, placeholder string) string {
 		return jsonBody
 	}
 	return strings.ReplaceAll(jsonBody, value, placeholder)
+}
+
+// Matches every "apikey" field at any depth, so nested and list responses are covered.
+var apiKeyPattern = regexp.MustCompile(`"apikey"(\s*):(\s*)"(?:[^"\\]|\\.)*"`)
+
+func APIKey(jsonBody string) string {
+	return apiKeyPattern.ReplaceAllString(jsonBody, `"apikey"$1:$2"REDACTED"`)
 }
 
 func URL(jsonBody string) string {
