@@ -387,6 +387,23 @@ func TestFirewall_ServicePortWarning(t *testing.T) {
 	}, nil)
 }
 
+// TestFirewall_NoRules: at least one rule is required, the plan fails without calling the API.
+func TestFirewall_NoRules(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeFirewallAPI(t)
+
+	firewallUnitTest(t, []resource.TestStep{
+		{
+			Config:      firewallResourceConfig(server.URL, ""),
+			ExpectError: regexp.MustCompile(`Block rules must have a configuration value`),
+		},
+	}, nil)
+
+	if err := fake.checkRequests()(nil); err != nil {
+		t.Error(err)
+	}
+}
+
 // TestFirewall_ValidationError: a validation error from the API fails the create.
 func TestFirewall_ValidationError(t *testing.T) {
 	t.Parallel()

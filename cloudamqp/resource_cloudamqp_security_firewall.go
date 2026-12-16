@@ -11,6 +11,7 @@ import (
 	"github.com/cloudamqp/terraform-provider-cloudamqp/cloudamqp/utils/validators"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -98,6 +99,9 @@ func (r *firewallResource) Schema(ctx context.Context, req resource.SchemaReques
 		Blocks: map[string]schema.Block{
 			"rules": schema.SetNestedBlock{
 				Description: "Firewall rules for the instance",
+				Validators: []validator.Set{
+					setvalidator.IsRequired(),
+				},
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"ip": schema.StringAttribute{
