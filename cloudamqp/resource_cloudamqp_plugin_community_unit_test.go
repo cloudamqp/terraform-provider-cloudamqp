@@ -126,6 +126,45 @@ func TestPluginCommunity_CreateDisabled(t *testing.T) {
 	}, nil)
 }
 
+// TestPluginCommunity_OnlyTimeoutChanged: changing only timeout or the timeouts block updates the
+// state without a call to the backend.
+func TestPluginCommunity_OnlyTimeoutChanged(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakePluginAPIWithCommunity(t)
+	changed := pluginUnitTestConfig(server.URL, fmt.Sprintf(`
+resource "cloudamqp_plugin_community" "delayed" {
+  instance_id = %d
+  name        = "rabbitmq_delayed_message_exchange"
+  enabled     = true
+  sleep       = 1
+  timeout     = 900
+  timeouts {
+    update = "10m"
+  }
+}
+`, pluginTestInstanceID))
+
+	pluginUnitTest(t, fake, []resource.TestStep{
+		{
+			Config: pluginCommunityResourceConfig(server.URL, "true"),
+			Check:  fake.checkRequests(pluginCommunityInstallRequest),
+		},
+		{
+			Config: changed,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(pluginCommunityInstallRequest),
+				resource.TestCheckResourceAttr(pluginCommunityResourceName, "timeout", "900"),
+				resource.TestCheckResourceAttr(pluginCommunityResourceName, "timeouts.update", "10m"),
+				resource.TestCheckResourceAttr(pluginCommunityResourceName, "require", "3.4.0"),
+			),
+		},
+		{
+			Config:   changed,
+			PlanOnly: true,
+		},
+	}, fake.checkRequests(pluginCommunityInstallRequest, pluginCommunityDeleteRequest))
+}
+
 // TestPluginCommunity_Import: import with "{name},{instance_id}" reads the installed plugin.
 func TestPluginCommunity_Import(t *testing.T) {
 	t.Parallel()

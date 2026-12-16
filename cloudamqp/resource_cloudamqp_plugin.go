@@ -245,9 +245,17 @@ func (r *pluginResource) Read(ctx context.Context, req resource.ReadRequest, res
 }
 
 func (r *pluginResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	var plan pluginResourceModel
+	var plan, state pluginResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	// Only sleep, timeout or timeouts changed, nothing to send to the backend
+	if plan.Name.Equal(state.Name) && plan.Enabled.Equal(state.Enabled) {
+		tflog.Info(ctx, fmt.Sprintf("only sleep/timeout changed for plugin %s, skipping API call", plan.Name.ValueString()))
+		resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 		return
 	}
 

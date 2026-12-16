@@ -411,6 +411,39 @@ func TestPlugin_TimeoutsBlock(t *testing.T) {
 	}, nil)
 }
 
+// TestPlugin_OnlyTimeoutChanged: changing only timeout or the timeouts block updates the state
+// without a call to the backend.
+func TestPlugin_OnlyTimeoutChanged(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakePluginAPIWithMQTT(t)
+	changed := pluginResourceConfig(server.URL, "true", `
+  timeout = 900
+  timeouts {
+    update = "10m"
+  }
+`)
+
+	pluginUnitTest(t, fake, []resource.TestStep{
+		{
+			Config: pluginResourceConfig(server.URL, "true", ""),
+			Check:  fake.checkRequests(pluginEnableRequest),
+		},
+		{
+			Config: changed,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(pluginEnableRequest),
+				resource.TestCheckResourceAttr(pluginResourceName, "timeout", "900"),
+				resource.TestCheckResourceAttr(pluginResourceName, "timeouts.update", "10m"),
+				resource.TestCheckResourceAttr(pluginResourceName, "enabled", "true"),
+			),
+		},
+		{
+			Config:   changed,
+			PlanOnly: true,
+		},
+	}, fake.checkRequests(pluginEnableRequest, pluginDeleteRequest))
+}
+
 // TestPlugin_Import: import with "{name},{instance_id}" reads the plugin.
 func TestPlugin_Import(t *testing.T) {
 	t.Parallel()
