@@ -7,12 +7,23 @@ FEATURES:
 * Migrated towards Terraform plugin framework:
   * Resources:
     * `cloudamqp_security_firewall` ([#569])
+    * `cloudamqp_plugin` and `cloudamqp_plugin_community` ([#568])
+  * Data sources:
+    * `cloudamqp_plugins` and `cloudamqp_plugins_community` ([#568])
 
 IMPROVEMENTS:
 
 * resource/cloudamqp_security_firewall: Plan only shows the rules that changed, instead of also removing and adding untouched rules ([#569])
 * resource/cloudamqp_security_firewall: Changing only `sleep` or `timeout` no longer sends the rules to the backend ([#569])
+* resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Create with `enabled = false` now disables the plugin in the same apply ([#568])
+* resource/cloudamqp_plugin: Disabling a required plugin now gives a warning, the backend keeps it enabled ([#568])
+* resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Changing only `sleep`, `timeout` or `timeouts` no longer calls the backend ([#568])
 
+BUG FIXES:
+
+* resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Removed from state when the instance is deleted outside of Terraform, instead of waiting until the timeout on delete ([#568])
+
+[#568]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/568
 [#569]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/569
 
 ## 1.53.0 (13 Nov, 2026)
