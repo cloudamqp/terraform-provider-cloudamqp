@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 1.54.0 (Unreleased)
+
+FEATURES:
+
+* Migrated towards Terraform plugin framework:
+  * Resources:
+    * `cloudamqp_security_firewall` ([#569])
+
+IMPROVEMENTS:
+
+* resource/cloudamqp_security_firewall: Plan only shows the rules that changed, instead of also removing and adding untouched rules ([#569])
+* resource/cloudamqp_security_firewall: Changing only `sleep` or `timeout` no longer sends the rules to the backend ([#569])
+
+[#569]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/569
+
 ## 1.53.0 (13 Nov, 2026)
 
 FEATURES:
