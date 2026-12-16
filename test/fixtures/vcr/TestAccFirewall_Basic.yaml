@@ -236,7 +236,7 @@ interactions:
         trailer: {}
         content_length: 81
         uncompressed: false
-        body: '{"id":23,"message":"VPC created","apikey":"29e9267f-1ab2-4866-b107-7967a0bb9141"}'
+        body: '{"id":23,"message":"VPC created","apikey":"REDACTED"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -545,7 +545,7 @@ interactions:
         trailer: {}
         content_length: 255
         uncompressed: false
-        body: '{"id":24,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"78f4befc-fb53-4d3c-af85-af4aab932901","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"}'
+        body: '{"id":24,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"REDACTED","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -596,7 +596,7 @@ interactions:
         trailer: {}
         content_length: 839
         uncompressed: false
-        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"78f4befc-fb53-4d3c-af85-af4aab932901","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -647,7 +647,7 @@ interactions:
         trailer: {}
         content_length: 839
         uncompressed: false
-        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"78f4befc-fb53-4d3c-af85-af4aab932901","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -956,7 +956,7 @@ interactions:
         trailer: {}
         content_length: 839
         uncompressed: false
-        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"78f4befc-fb53-4d3c-af85-af4aab932901","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -1211,7 +1211,7 @@ interactions:
         trailer: {}
         content_length: 839
         uncompressed: false
-        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"78f4befc-fb53-4d3c-af85-af4aab932901","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -1567,7 +1567,7 @@ interactions:
         trailer: {}
         content_length: 839
         uncompressed: false
-        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"78f4befc-fb53-4d3c-af85-af4aab932901","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
+        body: '{"id":24,"name":"TestAccFirewall_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["terraform"],"providerid":"566dda21-2b98-4708-800e-d1164314d0e5","url":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq","ready":true,"apikey":"REDACTED","backend":"rabbitmq","nodes":1,"vpc":{"id":23,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://qkwxcqcq:***@dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com/qkwxcqcq","internal":"amqp://qkwxcqcq:***@dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com/qkwxcqcq"},"rmq_version":"3.13.2","hostname_external":"dev-clever-cobalt-possum.rmq3.dev.cloudamqp.com","hostname_internal":"dev-clever-cobalt-possum.in.rmq3.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache

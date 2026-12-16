@@ -244,7 +244,7 @@ interactions:
         trailer: {}
         content_length: 81
         uncompressed: false
-        body: '{"id":92,"message":"VPC created","apikey":"8dc90f1c-3fa1-457b-a6a8-e76618571333"}'
+        body: '{"id":92,"message":"VPC created","apikey":"REDACTED"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -512,7 +512,7 @@ interactions:
         trailer: {}
         content_length: 247
         uncompressed: false
-        body: '{"id":93,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"bd12d89c-18d4-4519-9cde-5727527674ce","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"}'
+        body: '{"id":93,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"REDACTED","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -565,7 +565,7 @@ interactions:
         trailer: {}
         content_length: 838
         uncompressed: false
-        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"bd12d89c-18d4-4519-9cde-5727527674ce","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
+        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"REDACTED","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -618,7 +618,7 @@ interactions:
         trailer: {}
         content_length: 838
         uncompressed: false
-        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"bd12d89c-18d4-4519-9cde-5727527674ce","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
+        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"REDACTED","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -939,7 +939,7 @@ interactions:
         trailer: {}
         content_length: 838
         uncompressed: false
-        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"bd12d89c-18d4-4519-9cde-5727527674ce","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
+        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"REDACTED","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -1151,7 +1151,7 @@ interactions:
         trailer: {}
         content_length: 838
         uncompressed: false
-        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"bd12d89c-18d4-4519-9cde-5727527674ce","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
+        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"REDACTED","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
@@ -1521,7 +1521,7 @@ interactions:
         trailer: {}
         content_length: 838
         uncompressed: false
-        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"bd12d89c-18d4-4519-9cde-5727527674ce","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
+        body: '{"id":93,"name":"TestAccFirewall_Update","plan":"penguin-1","region":"amazon-web-services::eu-central-1","tags":["vcr-test"],"providerid":"7356795d-faa3-40cf-9dbc-b373e7ae51d2","url":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea","ready":true,"apikey":"REDACTED","backend":"lavinmq","nodes":1,"vpc":{"id":92,"subnet":"10.56.72.0/24"},"urls":{"external":"amqps://fsfgmsea:***@dev-drafty-gerbil.lmq.dev.cloudamqp.com/fsfgmsea","internal":"amqp://fsfgmsea:***@dev-drafty-gerbil.in.lmq.dev.cloudamqp.com/fsfgmsea"},"rmq_version":"2.10.4","cluster_name":"dev-drafty-gerbil","hostname_external":"dev-drafty-gerbil.lmq.dev.cloudamqp.com","hostname_internal":"dev-drafty-gerbil.in.lmq.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
