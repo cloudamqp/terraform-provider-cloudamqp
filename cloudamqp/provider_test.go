@@ -68,6 +68,7 @@ func cloudamqpResourceTest(t *testing.T, c resource.TestCase) {
 		i.Response.Headers["Set-Cookie"] = []string{"REDACTED"}
 		// Sanitize URLs containing passwords
 		i.Response.Body = sanitizer.URL(i.Response.Body)
+		i.Response.Body = sanitizer.APIKey(i.Response.Body)
 		// Filter sensitive data API keys, secrects and tokens from request and response bodies
 		i.Request.Body = sanitizeSensitiveData(i.Request.Body)
 		i.Response.Body = sanitizeSensitiveData(i.Response.Body)
