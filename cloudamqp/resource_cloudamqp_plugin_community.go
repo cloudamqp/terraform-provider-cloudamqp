@@ -275,7 +275,6 @@ func (r *pluginCommunityResource) Update(ctx context.Context, req resource.Updat
 	timeoutCtx, cancel := context.WithTimeout(ctx, min(updateTimeout, time.Duration(plan.Timeout.ValueInt64())*time.Second))
 	defer cancel()
 
-	// TODO: Do this work? Shouldn't UpdatePlugin be used instead?
 	data, err := r.client.UpdatePluginCommunity(timeoutCtx, instanceID, params, sleep)
 	if err != nil {
 		resp.Diagnostics.AddError("Failed to Update Community Plugin", err.Error())
