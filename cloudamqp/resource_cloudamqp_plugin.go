@@ -318,14 +318,17 @@ func (r *pluginResource) Delete(ctx context.Context, req resource.DeleteRequest,
 	timeoutCtx, cancel := context.WithTimeout(ctx, min(deleteTimeout, time.Duration(state.Timeout.ValueInt64())*time.Second))
 	defer cancel()
 
-	_, err := r.client.DeletePlugin(timeoutCtx, instanceID, params, sleep)
+	data, err := r.client.DeletePlugin(timeoutCtx, instanceID, params, sleep)
 	if err != nil {
 		if strings.Contains(err.Error(), "instance not found") || strings.Contains(err.Error(), "status=404") {
 			tflog.Info(ctx, fmt.Sprintf("instance not found during plugin deletion, considering successful: %s", state.Name.ValueString()))
 			return
 		}
 		resp.Diagnostics.AddError("Failed to Delete Plugin", err.Error())
+		return
 	}
+	// A warning does not stop the delete, the resource still leaves the state
+	resp.Diagnostics.Append(requiredPluginWarning(data)...)
 }
 
 // requiredPluginWarning: the backend ignores disabling a required plugin, tell the user why the

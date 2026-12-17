@@ -16,7 +16,7 @@ IMPROVEMENTS:
 * resource/cloudamqp_security_firewall: Plan only shows the rules that changed, instead of also removing and adding untouched rules ([#569])
 * resource/cloudamqp_security_firewall: Changing only `sleep` or `timeout` no longer sends the rules to the backend ([#569])
 * resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Create with `enabled = false` now disables the plugin in the same apply ([#568])
-* resource/cloudamqp_plugin: Disabling a required plugin now gives a warning, the backend keeps it enabled ([#568])
+* resource/cloudamqp_plugin: Disabling or destroying a required plugin now gives a warning, the backend keeps it enabled ([#568])
 * resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Changing only `sleep`, `timeout` or `timeouts` no longer calls the backend ([#568])
 
 BUG FIXES:

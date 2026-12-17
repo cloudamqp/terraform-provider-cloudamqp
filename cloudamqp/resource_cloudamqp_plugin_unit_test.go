@@ -2,6 +2,7 @@ package cloudamqp
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -13,7 +14,12 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/cloudamqp/terraform-provider-cloudamqp/api"
 	model "github.com/cloudamqp/terraform-provider-cloudamqp/api/models/instance"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	fwresource "github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 )
@@ -338,6 +344,55 @@ resource "cloudamqp_plugin" "management" {
 			ExpectNonEmptyPlan: true,
 		},
 	}, nil)
+}
+
+// TestPlugin_RequiredDeleteWarning: destroying a required plugin gives a warning, not an error,
+// so the resource still leaves the state. Calls Delete directly, the test framework cannot check
+// warnings.
+func TestPlugin_RequiredDeleteWarning(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	fake, server := newFakePluginAPI(t)
+	required := "Used for health and metrics"
+	fake.plugins = []*fakePlugin{
+		{Name: "rabbitmq_management", Version: "4.0.2", Description: "RabbitMQ Management Console",
+			Enabled: true, Required: &required},
+	}
+
+	r := &pluginResource{client: api.New(server.URL, "test", "test", http.DefaultClient)}
+	var schemaResp fwresource.SchemaResponse
+	r.Schema(ctx, fwresource.SchemaRequest{}, &schemaResp)
+
+	state := tfsdk.State{
+		Schema: schemaResp.Schema,
+		Raw:    tftypes.NewValue(schemaResp.Schema.Type().TerraformType(ctx), nil),
+	}
+	for attr, value := range map[string]any{
+		"id":          "rabbitmq_management",
+		"instance_id": int64(pluginTestInstanceID),
+		"name":        "rabbitmq_management",
+		"enabled":     true,
+		"sleep":       int64(1),
+		"timeout":     int64(1800),
+	} {
+		if diags := state.SetAttribute(ctx, path.Root(attr), value); diags.HasError() {
+			t.Fatalf("set %s: %v", attr, diags)
+		}
+	}
+
+	resp := fwresource.DeleteResponse{State: state}
+	r.Delete(ctx, fwresource.DeleteRequest{State: state}, &resp)
+
+	if resp.Diagnostics.HasError() {
+		t.Fatalf("unexpected error: %v", resp.Diagnostics)
+	}
+	if got := resp.Diagnostics.WarningsCount(); got != 1 {
+		t.Fatalf("warnings = %d, want 1: %v", got, resp.Diagnostics)
+	}
+	deleteRequest := fmt.Sprintf(`DELETE /api/instances/%d/plugins/rabbitmq_management`, pluginTestInstanceID)
+	if err := fake.checkRequests(deleteRequest)(nil); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestRequiredPluginWarning(t *testing.T) {
