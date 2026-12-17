@@ -229,7 +229,9 @@ func (r *extraDiskSizeResource) applyResize(ctx context.Context, plan *extraDisk
 
 	plan.ID = types.StringValue(plan.InstanceID.String())
 
-	data, err := r.client.ListNodes(waitCtx, instanceID)
+	readCtx, cancelRead := context.WithTimeout(ctx, time.Duration(plan.Timeout.ValueInt64())*time.Second)
+	defer cancelRead()
+	data, err := r.client.ListNodes(readCtx, instanceID)
 	if err != nil {
 		return fmt.Errorf("could not read nodes after resize for instance %d: %w", plan.InstanceID.ValueInt64(), err)
 	}

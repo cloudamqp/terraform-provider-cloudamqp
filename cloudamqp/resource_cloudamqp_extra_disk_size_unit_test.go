@@ -40,6 +40,7 @@ type fakeExtraDiskAPI struct {
 	abort      bool           // the resize is aborted, nodes are configured but keep their size
 	waitPolls  []time.Time    // node polls while a resize is running
 	readErrors int            // 503 responses left for node reads
+	failDone   bool           // node reads respond 503 once a resize is done
 	failWrite  map[string]any // body of the response to write calls
 	failStatus int            // status code of failWrite, 400 when not set
 }
@@ -82,6 +83,10 @@ func (f *fakeExtraDiskAPI) handle(w http.ResponseWriter, r *http.Request) {
 	case r.Method == http.MethodGet && r.URL.Path == basePath+"/nodes":
 		if f.readErrors > 0 {
 			f.readErrors--
+			writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "service unavailable"})
+			return
+		}
+		if f.failDone && f.pending != nil && !slices.ContainsFunc(f.nodes, func(n *fakeExtraDiskNode) bool { return !n.Configured }) {
 			writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "service unavailable"})
 			return
 		}
@@ -516,6 +521,24 @@ func TestExtraDiskSize_CreateInstanceGone(t *testing.T) {
 		{
 			Config:      extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`),
 			ExpectError: regexp.MustCompile(`instance\s+4567:\s+instance\s+not\s+found`),
+		},
+	}, nil)
+}
+
+// TestExtraDiskSize_ReadAfterWaitTimeout: the node read after the wait is limited by timeout, not by
+// what is left of the 3 hour wait.
+func TestExtraDiskSize_ReadAfterWaitTimeout(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+	fake.failDone = true
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: extraDiskResourceConfig(server.URL, `
+  extra_disk_size = 25
+  timeout         = 2
+`),
+			ExpectError: regexp.MustCompile(`could\s+not\s+read\s+nodes\s+after\s+resize`),
 		},
 	}, nil)
 }
