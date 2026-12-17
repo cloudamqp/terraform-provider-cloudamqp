@@ -36,6 +36,7 @@ type fakeExtraDiskAPI struct {
 	resizeTime int            // number of node polls each node stays not configured after a resize
 	pending    []int          // polls left per node, nodes are resized in order
 	gone       bool           // the instance is deleted, everything responds 404
+	abort      bool           // the resize is aborted, nodes are configured but keep their size
 	failWrite  map[string]any // body of the response to write calls
 	failStatus int            // status code of failWrite, 400 when not set
 }
@@ -95,7 +96,9 @@ func (f *fakeExtraDiskAPI) handle(w http.ResponseWriter, r *http.Request) {
 		f.pending = make([]int, len(f.nodes))
 		for i, node := range f.nodes {
 			node.Configured = false
-			node.AdditionalDiskSize = size
+			if !f.abort {
+				node.AdditionalDiskSize = size
+			}
 			f.pending[i] = f.resizeTime
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"message": "Disk resize started."})
@@ -436,4 +439,24 @@ func TestExtraDiskSize_InstanceGone(t *testing.T) {
 			ExpectNonEmptyPlan: true,
 		},
 	}, nil)
+}
+
+// TestExtraDiskSize_Aborted: an aborted resize marks all nodes as configured but keeps their old
+// size. Create fails instead of saving a size the nodes do not have.
+func TestExtraDiskSize_Aborted(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 2)
+	fake.abort = true
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: extraDiskResourceConfig(server.URL, `  extra_disk_size = 50`),
+			ExpectError: regexp.MustCompile(`requested\s+extra_disk_size\s+50,\s+but\s+node\s+test-node-01\s+has\s+0,` +
+				`\s+node\s+test-node-02\s+has\s+0`),
+		},
+	}, nil)
+
+	if err := fake.checkAllConfigured()(nil); err != nil {
+		t.Error(err)
+	}
 }

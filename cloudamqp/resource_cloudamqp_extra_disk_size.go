@@ -3,6 +3,7 @@ package cloudamqp
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/cloudamqp/terraform-provider-cloudamqp/api"
@@ -245,6 +246,18 @@ func (r *extraDiskSizeResource) applyResize(ctx context.Context, plan *extraDisk
 	data, err := r.client.ListNodes(waitCtx, instanceID)
 	if err != nil {
 		return fmt.Errorf("could not read nodes after resize for instance %d: %w", plan.InstanceID.ValueInt64(), err)
+	}
+
+	// An aborted resize also marks the nodes as configured, but keeps their old disk size
+	var mismatches []string
+	for _, node := range data {
+		if node.AdditionalDiskSize != params.ExtraDisk {
+			mismatches = append(mismatches, fmt.Sprintf("node %s has %d", node.Name, node.AdditionalDiskSize))
+		}
+	}
+	if len(mismatches) > 0 {
+		return fmt.Errorf("disk resize did not complete for instance %d: requested extra_disk_size %d, but %s. "+
+			"The backend may have aborted the resize", instanceID, params.ExtraDisk, strings.Join(mismatches, ", "))
 	}
 
 	nodeValues := make([]attr.Value, len(data))
