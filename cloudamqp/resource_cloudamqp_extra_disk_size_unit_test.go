@@ -280,14 +280,15 @@ func TestExtraDiskSize_ResizeError(t *testing.T) {
 			status: http.StatusBadRequest,
 			body: map[string]any{"error_code": 40008, "error": "Some servers require downtime to proceed " +
 				"with the operation, to proceed set the option allow_downtime=true"},
-			want: `set the option allow_downtime=true`,
+			want: `set\s+the\s+option\s+allow_downtime=true`,
 		},
 		"resize in progress": {
 			status: http.StatusConflict,
 			body:   map[string]any{"error": "A disk resize is already in progress"},
-			want:   `A disk resize is already in progress`,
+			want:   `A\s+disk\s+resize\s+is\s+already\s+in\s+progress`,
 		},
 	} {
+		// want uses \s+ between words, Terraform wraps long error lines
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			fake, server := newFakeExtraDiskAPI(t, 1)
