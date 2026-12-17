@@ -203,7 +203,8 @@ data "cloudamqp_nodes" "nodes" {
 
 ## Argument Reference
 
-Any changes to the arguments will destroy and recreate this resource.
+Changes to `instance_id` or `extra_disk_size` replace this resource. Changes to `allow_downtime`,
+`sleep` or `timeout` only update the state, they are used by the next resize.
 
 * `instance_id`     - (ForceNew/Required) The CloudAMQP instance ID.
 * `extra_disk_size` - (ForceNew/Required) Extra disk size in GB. Supported values: 0, 25, 50, 100,
@@ -212,12 +213,32 @@ Any changes to the arguments will destroy and recreate this resource.
                       Default set to false.
 * `sleep`           - (Optional) Configurable sleep time in seconds between retries for resizing the
                       disk. Default set to 30 seconds.
-* `timeout`         - (Optional) Configurable timeout time in seconds for resizing the disk. Default
-                      set to 1800 seconds.
+* `timeout`         - (Optional) Configurable timeout time in seconds for the resize request and its
+                      retries. Default set to 1800 seconds. Waiting for all nodes to be configured
+                      has its own limit, see [Resize time].
 
   ***Note:*** `allow_downtime`, `sleep`, `timeout` only available from [v1.25.0].
 
-  ***Note:*** `timeout` was overridden to 3 hours starting from [v1.43.1]
+## Resize time
+
+After the resize request, the resource waits until all nodes are configured, for up to 3 hours. A
+disk swap copies all data to the new disk, one node at a time, so the time depends on how much data
+is stored.
+
+If the wait times out, the resize continues in the backend. The resource is not saved in the
+state. The next apply sends the same size again, which the backend accepts without a new resize,
+and waits for the nodes again.
+
+## Aborted resize
+
+The backend can abort a resize, for example:
+
+* `allow_downtime` set to false and the cloud provider rate limit is hit.
+* A shrink (needs `allow_downtime` set to true) where the stored data does not fit on the smaller
+  disk.
+
+The nodes then keep their old size, and the apply fails with an error that lists the size of each
+node.
 
 ## Attributes Reference
 
@@ -245,5 +266,5 @@ This resource depends on CloudAMQP instance identifier, `cloudamqp_instance.inst
 Not possible to import this resource.
 
 [CloudAMQP]: https://www.cloudamqp.com/
+[Resize time]: #resize-time
 [v1.25.0]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.25.0
-[v1.43.1]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.43.1
