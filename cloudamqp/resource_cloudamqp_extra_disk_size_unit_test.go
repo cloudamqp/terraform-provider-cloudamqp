@@ -334,3 +334,45 @@ resource "cloudamqp_extra_disk_size" "disk" {
 		},
 	}, nil)
 }
+
+// TestExtraDiskSize_TimeoutOnlyLimitsResize: timeout limits the resize request and its retries, the
+// wait for all nodes to be configured is not limited by it.
+func TestExtraDiskSize_TimeoutOnlyLimitsResize(t *testing.T) {
+	t.Parallel()
+
+	t.Run("resize request", func(t *testing.T) {
+		t.Parallel()
+		fake, server := newFakeExtraDiskAPI(t, 1)
+		// Retried until the timeout, like a backend that does not answer in time
+		fake.failWrite = map[string]any{"error_code": 40099, "error": "Timeout talking to backend"}
+
+		extraDiskUnitTest(t, []resource.TestStep{
+			{
+				Config: extraDiskResourceConfig(server.URL, `
+  extra_disk_size = 25
+  timeout         = 2
+`),
+				ExpectError: regexp.MustCompile(`context\s+deadline\s+exceeded`),
+			},
+		}, nil)
+	})
+
+	t.Run("wait for nodes", func(t *testing.T) {
+		t.Parallel()
+		fake, server := newFakeExtraDiskAPI(t, 1)
+		fake.resizeTime = 3
+
+		extraDiskUnitTest(t, []resource.TestStep{
+			{
+				Config: extraDiskResourceConfig(server.URL, `
+  extra_disk_size = 25
+  timeout         = 1
+`),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					fake.checkRequests(extraDiskRequest(25, false)),
+					fake.checkAllConfigured(),
+				),
+			},
+		}, nil)
+	})
+}

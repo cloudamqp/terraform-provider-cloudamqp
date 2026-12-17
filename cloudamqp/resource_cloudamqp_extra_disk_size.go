@@ -99,7 +99,7 @@ func (r *extraDiskSizeResource) Schema(ctx context.Context, req resource.SchemaR
 				Optional:    true,
 				Computed:    true,
 				Default:     int64default.StaticInt64(1800),
-				Description: "Timeout in seconds for disk resize and node convergence",
+				Description: "Timeout in seconds for the resize request. Waiting for all nodes to be configured has its own limit of 3 hours",
 				Validators: []validator.Int64{
 					int64validator.AtLeast(1),
 				},
@@ -141,10 +141,7 @@ func (r *extraDiskSizeResource) Create(ctx context.Context, req resource.CreateR
 		return
 	}
 
-	timeoutCtx, cancel := context.WithTimeout(ctx, 3*time.Hour)
-	defer cancel()
-
-	if err := r.applyResize(timeoutCtx, &plan); err != nil {
+	if err := r.applyResize(ctx, &plan); err != nil {
 		resp.Diagnostics.AddError("Error Resizing Extra Disk", err.Error())
 		return
 	}
@@ -193,10 +190,7 @@ func (r *extraDiskSizeResource) Update(ctx context.Context, req resource.UpdateR
 		return
 	}
 
-	timeoutCtx, cancel := context.WithTimeout(ctx, 3*time.Hour)
-	defer cancel()
-
-	if err := r.applyResize(timeoutCtx, &plan); err != nil {
+	if err := r.applyResize(ctx, &plan); err != nil {
 		resp.Diagnostics.AddError("Error Updating Extra Disk", err.Error())
 		return
 	}
@@ -209,20 +203,33 @@ func (r *extraDiskSizeResource) Delete(ctx context.Context, req resource.DeleteR
 	resp.State.RemoveResource(ctx)
 }
 
+// extraDiskWaitTimeout is how long to wait for all nodes to be configured after a resize. A swap
+// copies all data to a new disk one node at a time, recommended minimum for a cluster is 3 hours.
+const extraDiskWaitTimeout = 3 * time.Hour
+
 func (r *extraDiskSizeResource) applyResize(ctx context.Context, plan *extraDiskSizeResourceModel) error {
+	instanceID := plan.InstanceID.ValueInt64()
 	params := models.ExtraDiskRequest{
 		ExtraDisk:     plan.ExtraDiskSize.ValueInt64(),
 		AllowDowntime: plan.AllowDowntime.ValueBool(),
 	}
 
-	_, err := r.client.ResizeDisk(ctx, plan.InstanceID.ValueInt64(), params, plan.Sleep.ValueInt64())
-	if err != nil {
-		return fmt.Errorf("could not resize extra disk for instance %d: %w", plan.InstanceID.ValueInt64(), err)
+	// timeout only covers the resize request and its retries, like SDK v2
+	putCtx, cancelPut := context.WithTimeout(ctx, time.Duration(plan.Timeout.ValueInt64())*time.Second)
+	defer cancelPut()
+	if _, err := r.client.ResizeDisk(putCtx, instanceID, params, plan.Sleep.ValueInt64()); err != nil {
+		return fmt.Errorf("could not resize extra disk for instance %d: %w", instanceID, err)
+	}
+
+	waitCtx, cancelWait := context.WithTimeout(ctx, extraDiskWaitTimeout)
+	defer cancelWait()
+	if err := r.client.PollAllNodesConfigured(waitCtx, instanceID, 1, plan.Sleep.ValueInt64()); err != nil {
+		return fmt.Errorf("could not resize extra disk for instance %d: %w", instanceID, err)
 	}
 
 	plan.ID = types.StringValue(plan.InstanceID.String())
 
-	data, err := r.client.ListNodes(ctx, plan.InstanceID.ValueInt64())
+	data, err := r.client.ListNodes(waitCtx, instanceID)
 	if err != nil {
 		return fmt.Errorf("could not read nodes after resize for instance %d: %w", plan.InstanceID.ValueInt64(), err)
 	}

@@ -31,10 +31,5 @@ func (api *API) ResizeDisk(ctx context.Context, instanceID int64, params models.
 		return nil, err
 	}
 
-	// Wait for all nodes to be configured after successful resize
-	if err = api.PollAllNodesConfigured(ctx, instanceID, 1, sleep); err != nil {
-		return nil, err
-	}
-
 	return data, nil
 }
