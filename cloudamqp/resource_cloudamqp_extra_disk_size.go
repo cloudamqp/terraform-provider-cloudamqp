@@ -8,6 +8,7 @@ import (
 
 	"github.com/cloudamqp/terraform-provider-cloudamqp/api"
 	models "github.com/cloudamqp/terraform-provider-cloudamqp/api/models/instance"
+	"github.com/cloudamqp/terraform-provider-cloudamqp/api/models/instance/node"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -113,13 +114,7 @@ func (r *extraDiskSizeResource) Schema(ctx context.Context, req resource.SchemaR
 				PlanModifiers: []planmodifier.List{
 					listplanmodifier.UseStateForUnknown(),
 				},
-				ElementType: types.ObjectType{
-					AttrTypes: map[string]attr.Type{
-						"name":                 types.StringType,
-						"disk_size":            types.Int64Type,
-						"additional_disk_size": types.Int64Type,
-					},
-				},
+				ElementType: extraDiskNodeObjectType,
 			},
 		},
 	}
@@ -175,22 +170,7 @@ func (r *extraDiskSizeResource) Read(ctx context.Context, req resource.ReadReque
 		return
 	}
 
-	nodeValues := make([]attr.Value, len(data))
-	for i, node := range data {
-		nodeValues[i] = types.ObjectValueMust(
-			extraDiskNodeObjectType.AttrTypes,
-			map[string]attr.Value{
-				"name":                 types.StringValue(node.Name),
-				"disk_size":            types.Int64Value(node.DiskSize),
-				"additional_disk_size": types.Int64Value(node.AdditionalDiskSize),
-			},
-		)
-	}
-
-	state.Nodes = types.ListValueMust(
-		extraDiskNodeObjectType,
-		nodeValues,
-	)
+	state.Nodes = extraDiskNodesValue(data)
 	state.ID = types.StringValue(state.InstanceID.String())
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
@@ -237,7 +217,9 @@ func (r *extraDiskSizeResource) applyResize(ctx context.Context, plan *extraDisk
 
 	waitCtx, cancelWait := context.WithTimeout(ctx, extraDiskWaitTimeout)
 	defer cancelWait()
-	if err := r.client.PollAllNodesConfigured(waitCtx, instanceID, 1, plan.Sleep.ValueInt64()); err != nil {
+	// sleep = 0 is allowed like SDK v2, but must not poll for 3 hours without a pause
+	pollSleep := max(plan.Sleep.ValueInt64(), 1)
+	if err := r.client.PollAllNodesConfigured(waitCtx, instanceID, 1, pollSleep); err != nil {
 		return fmt.Errorf("could not resize extra disk for instance %d: %w", instanceID, err)
 	}
 
@@ -260,21 +242,22 @@ func (r *extraDiskSizeResource) applyResize(ctx context.Context, plan *extraDisk
 			"The backend may have aborted the resize", instanceID, params.ExtraDisk, strings.Join(mismatches, ", "))
 	}
 
+	plan.Nodes = extraDiskNodesValue(data)
+
+	return nil
+}
+
+func extraDiskNodesValue(data []node.NodeResponse) types.List {
 	nodeValues := make([]attr.Value, len(data))
-	for i, node := range data {
+	for i, n := range data {
 		nodeValues[i] = types.ObjectValueMust(
 			extraDiskNodeObjectType.AttrTypes,
 			map[string]attr.Value{
-				"name":                 types.StringValue(node.Name),
-				"disk_size":            types.Int64Value(node.DiskSize),
-				"additional_disk_size": types.Int64Value(node.AdditionalDiskSize),
+				"name":                 types.StringValue(n.Name),
+				"disk_size":            types.Int64Value(n.DiskSize),
+				"additional_disk_size": types.Int64Value(n.AdditionalDiskSize),
 			},
 		)
 	}
-	plan.Nodes = types.ListValueMust(
-		extraDiskNodeObjectType,
-		nodeValues,
-	)
-
-	return nil
+	return types.ListValueMust(extraDiskNodeObjectType, nodeValues)
 }

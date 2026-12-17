@@ -10,6 +10,7 @@ import (
 	"slices"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
@@ -37,6 +38,7 @@ type fakeExtraDiskAPI struct {
 	pending    []int          // polls left per node, nodes are resized in order
 	gone       bool           // the instance is deleted, everything responds 404
 	abort      bool           // the resize is aborted, nodes are configured but keep their size
+	waitPolls  []time.Time    // node polls while a resize is running
 	failWrite  map[string]any // body of the response to write calls
 	failStatus int            // status code of failWrite, 400 when not set
 }
@@ -109,6 +111,9 @@ func (f *fakeExtraDiskAPI) handle(w http.ResponseWriter, r *http.Request) {
 
 // poll moves the resize forward, one node at a time
 func (f *fakeExtraDiskAPI) poll() {
+	if slices.ContainsFunc(f.nodes, func(n *fakeExtraDiskNode) bool { return !n.Configured }) {
+		f.waitPolls = append(f.waitPolls, time.Now())
+	}
 	for i, node := range f.nodes {
 		if node.Configured {
 			continue
@@ -308,7 +313,8 @@ func TestExtraDiskSize_ResizeError(t *testing.T) {
 	}
 }
 
-// TestExtraDiskSize_NoSleep: sleep = 0 polls without a pause, like SDK v2.
+// TestExtraDiskSize_NoSleep: sleep = 0 is accepted like SDK v2. Resize retries keep no pause, but
+// the wait for nodes still pauses a second between polls, it can run for 3 hours.
 func TestExtraDiskSize_NoSleep(t *testing.T) {
 	t.Parallel()
 	fake, server := newFakeExtraDiskAPI(t, 1)
@@ -333,6 +339,16 @@ resource "cloudamqp_extra_disk_size" "disk" {
 				fake.checkRequests(extraDiskRequest(25, false)),
 				fake.checkAllConfigured(),
 				resource.TestCheckResourceAttr(extraDiskResourceName, "sleep", "0"),
+				func(_ *terraform.State) error {
+					fake.mu.Lock()
+					defer fake.mu.Unlock()
+					for i := 1; i < len(fake.waitPolls); i++ {
+						if gap := fake.waitPolls[i].Sub(fake.waitPolls[i-1]); gap < 900*time.Millisecond {
+							return fmt.Errorf("expected at least 1s between node polls, got %s", gap)
+						}
+					}
+					return nil
+				},
 			),
 		},
 	}, nil)
