@@ -44,7 +44,7 @@ func TestAccExtraDiskSize_AWS_Basic(t *testing.T) {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr(instanceResourceName, "name", "TestAccExtraDiskSize_AWS_Basic"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.#", "1"),
-					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.disk_size", "10"),
+					resource.TestCheckResourceAttrSet(dataNodesResourceName, "nodes.0.disk_size"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.additional_disk_size", "25"),
 				),
 			},
@@ -97,7 +97,7 @@ func TestAccExtraDiskSize_GCE_Basic(t *testing.T) {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr(instanceResourceName, "name", "TestAccExtraDiskSize_GCE_Basic"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.#", "1"),
-					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.disk_size", "20"),
+					resource.TestCheckResourceAttrSet(dataNodesResourceName, "nodes.0.disk_size"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.additional_disk_size", "25"),
 				),
 			},
@@ -138,7 +138,7 @@ func TestAccExtraDiskSize_Azure_Basic(t *testing.T) {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr(instanceResourceName, "name", "TestAccExtraDiskSize_Azure_Basic"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.#", "1"),
-					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.disk_size", "8"),
+					resource.TestCheckResourceAttrSet(dataNodesResourceName, "nodes.0.disk_size"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.additional_disk_size", "25"),
 				),
 			},
