@@ -97,8 +97,8 @@ resource "cloudamqp_security_firewall" "this" {
 Top level argument reference
 
 * `instance_id` - (Required) The CloudAMQP instance ID.
-* `rules`       - (Required) An array of rules, minimum of 1 needs to be configured. Each `rules`
-                  block consists of the field documented below.
+* `rules`       - (Optional) An array of rules. Each `rules` block consists of the field
+                  documented below. No rules closes the firewall, see [Close the firewall].
 * `sleep`       - (Optional) Configurable sleep time in seconds between retries for firewall
                   configuration. Default set to 30 seconds.
 * `timeout`     - (Optional) Configurable timeout time in seconds for firewall configuration.
@@ -166,6 +166,19 @@ import {
 Or use Terraform CLI:
 
 `terraform import cloudamqp_security_firewall.firewall <instance_id>`
+
+## Close the firewall
+
+Leave out all `rules` blocks to close the firewall for all traffic.
+
+```hcl
+resource "cloudamqp_security_firewall" "this" {
+  instance_id = cloudamqp_instance.instance.id
+}
+```
+
+If all rules are removed outside of Terraform, the next plan shows an update in place that adds the
+rules from the configuration again.
 
 ## Destroy the resource
 
@@ -243,6 +256,7 @@ The provider from [v1.15.2] will start to warn about using this.
 
  </details>
 
+[Close the firewall]: #close-the-firewall
 [CloudAMQP API list instances]: https://docs.cloudamqp.com/index.html#tag/instances/get/instances
 [v1.15.1]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.15.1
 [v1.15.2]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.15.2

@@ -387,21 +387,78 @@ func TestFirewall_ServicePortWarning(t *testing.T) {
 	}, nil)
 }
 
-// TestFirewall_NoRules: at least one rule is required, the plan fails without calling the API.
+// TestFirewall_NoRules: no rules creates a closed firewall, and the empty set gives no diff.
 func TestFirewall_NoRules(t *testing.T) {
 	t.Parallel()
 	fake, server := newFakeFirewallAPI(t)
+	config := firewallResourceConfig(server.URL, "")
 
 	firewallUnitTest(t, []resource.TestStep{
 		{
-			Config:      firewallResourceConfig(server.URL, ""),
-			ExpectError: regexp.MustCompile(`Block rules must have a configuration value`),
+			Config: config,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(`POST `+firewallPath+` []`),
+				resource.TestCheckResourceAttr(firewallResourceName, "id", fmt.Sprint(firewallTestInstanceID)),
+				resource.TestCheckResourceAttr(firewallResourceName, "rules.#", "0"),
+			),
+		},
+		{
+			Config:   config,
+			PlanOnly: true,
+		},
+	}, fake.checkRequests(`POST `+firewallPath+` []`, firewallDeleteRequest))
+}
+
+// TestFirewall_RemoveAllRules: removing all rules updates the firewall in place to closed, and
+// adding a rule again updates it in place.
+func TestFirewall_RemoveAllRules(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeFirewallAPI(t)
+	closeRequest := `PUT ` + firewallPath + ` []`
+	reopenRequest := `PUT ` + firewallPath + ` [{"description":"Default","ip":"0.0.0.0/0","ports":[],"services":["AMQPS","HTTPS"]}]`
+
+	firewallUnitTest(t, []resource.TestStep{
+		{
+			Config: firewallResourceConfig(server.URL, firewallDefaultRule),
+		},
+		{
+			Config: firewallResourceConfig(server.URL, ""),
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(firewallCreateRequest, closeRequest),
+				resource.TestCheckResourceAttr(firewallResourceName, "rules.#", "0"),
+			),
+		},
+		{
+			Config:   firewallResourceConfig(server.URL, ""),
+			PlanOnly: true,
+		},
+		{
+			Config: firewallResourceConfig(server.URL, firewallDefaultRule),
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(firewallCreateRequest, closeRequest, reopenRequest),
+				resource.TestCheckResourceAttr(firewallResourceName, "rules.#", "1"),
+			),
+		},
+	}, fake.checkRequests(firewallCreateRequest, closeRequest, reopenRequest, firewallDeleteRequest))
+}
+
+// TestFirewall_ImportNoRules: import of a closed firewall gives no rules and no diff.
+func TestFirewall_ImportNoRules(t *testing.T) {
+	t.Parallel()
+	_, server := newFakeFirewallAPI(t)
+
+	firewallUnitTest(t, []resource.TestStep{
+		{
+			Config: firewallResourceConfig(server.URL, ""),
+		},
+		{
+			ResourceName:            firewallResourceName,
+			ImportState:             true,
+			ImportStateId:           fmt.Sprint(firewallTestInstanceID),
+			ImportStateVerify:       true,
+			ImportStateVerifyIgnore: []string{"sleep"},
 		},
 	}, nil)
-
-	if err := fake.checkRequests()(nil); err != nil {
-		t.Error(err)
-	}
 }
 
 // TestFirewall_ValidationError: a validation error from the API fails the create.
@@ -482,36 +539,57 @@ func TestFirewall_NotConfigured(t *testing.T) {
 	}, nil)
 }
 
-// TestFirewall_RemovedOutsideTerraform: when all rules are removed outside of Terraform, or the
-// instance is deleted, the firewall is removed from the state and the plan creates it again.
+// TestFirewall_RemovedOutsideTerraform: when the instance is deleted, the firewall is removed from
+// the state and the plan creates it again.
 func TestFirewall_RemovedOutsideTerraform(t *testing.T) {
 	t.Parallel()
+	fake, server := newFakeFirewallAPI(t)
 
-	for name, change := range map[string]func(f *fakeFirewallAPI){
-		"no rules":      func(f *fakeFirewallAPI) { f.rules = nil },
-		"instance gone": func(f *fakeFirewallAPI) { f.gone = true },
-	} {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
-			fake, server := newFakeFirewallAPI(t)
-			config := firewallResourceConfig(server.URL, firewallDefaultRule)
+	firewallUnitTest(t, []resource.TestStep{
+		{
+			Config: firewallResourceConfig(server.URL, firewallDefaultRule),
+		},
+		{
+			PreConfig:    fake.set(func() { fake.gone = true }),
+			RefreshState: true,
+			Check: func(s *terraform.State) error {
+				if _, ok := s.RootModule().Resources[firewallResourceName]; ok {
+					return fmt.Errorf("expected %s to be removed from the state", firewallResourceName)
+				}
+				return nil
+			},
+			ExpectNonEmptyPlan: true,
+		},
+	}, nil)
+}
 
-			firewallUnitTest(t, []resource.TestStep{
-				{
-					Config: config,
-				},
-				{
-					PreConfig:    fake.set(func() { change(fake) }),
-					RefreshState: true,
-					Check: func(s *terraform.State) error {
-						if _, ok := s.RootModule().Resources[firewallResourceName]; ok {
-							return fmt.Errorf("expected %s to be removed from the state", firewallResourceName)
-						}
-						return nil
-					},
-					ExpectNonEmptyPlan: true,
-				},
-			}, nil)
-		})
-	}
+// TestFirewall_RulesRemovedOutsideTerraform: when all rules are removed outside of Terraform, the
+// firewall stays in the state without rules and the apply updates it in place.
+func TestFirewall_RulesRemovedOutsideTerraform(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeFirewallAPI(t)
+	config := firewallResourceConfig(server.URL, firewallDefaultRule)
+	restoreRequest := `PUT ` + firewallPath + ` [{"description":"Default","ip":"0.0.0.0/0","ports":[],"services":["AMQPS","HTTPS"]}]`
+
+	firewallUnitTest(t, []resource.TestStep{
+		{
+			Config: config,
+		},
+		{
+			PreConfig:    fake.set(func() { fake.rules = nil }),
+			RefreshState: true,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckResourceAttr(firewallResourceName, "id", fmt.Sprint(firewallTestInstanceID)),
+				resource.TestCheckResourceAttr(firewallResourceName, "rules.#", "0"),
+			),
+			ExpectNonEmptyPlan: true,
+		},
+		{
+			Config: config,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(firewallCreateRequest, restoreRequest),
+				resource.TestCheckResourceAttr(firewallResourceName, "rules.#", "1"),
+			),
+		},
+	}, nil)
 }

@@ -47,7 +47,8 @@ func (api *API) ReadFirewallSettings(ctx context.Context, instanceID int64, slee
 	}
 
 	tflog.Info(ctx, fmt.Sprintf("method=GET path=%s data=%+v ", path, data))
-	if data == nil || len(*data) == 0 {
+	// Only a 404 gives no data, an empty list means the firewall is closed
+	if data == nil {
 		return nil, nil
 	}
 
