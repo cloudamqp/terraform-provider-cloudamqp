@@ -103,7 +103,7 @@ func (r *extraDiskSizeResource) Schema(ctx context.Context, req resource.SchemaR
 				Optional:    true,
 				Computed:    true,
 				Default:     int64default.StaticInt64(1800),
-				Description: "Timeout in seconds for the resize request. Waiting for all nodes to be configured has its own limit of 3 hours",
+				Description: "Timeout in seconds for the resize request and for reading the nodes. Waiting for all nodes to be configured has its own limit of 3 hours",
 				Validators: []validator.Int64{
 					int64validator.AtLeast(1),
 				},
@@ -157,7 +157,11 @@ func (r *extraDiskSizeResource) Read(ctx context.Context, req resource.ReadReque
 		return
 	}
 
-	data, err := r.client.ListNodes(ctx, state.InstanceID.ValueInt64())
+	// callWithRetry only retries 429, 503 and backend timeouts with a deadline
+	timeoutCtx, cancel := context.WithTimeout(ctx, time.Duration(state.Timeout.ValueInt64())*time.Second)
+	defer cancel()
+
+	data, err := r.client.ListNodes(timeoutCtx, state.InstanceID.ValueInt64())
 	if err != nil {
 		resp.Diagnostics.AddError("Error Reading Extra Disk State", err.Error())
 		return
@@ -228,6 +232,11 @@ func (r *extraDiskSizeResource) applyResize(ctx context.Context, plan *extraDisk
 	data, err := r.client.ListNodes(waitCtx, instanceID)
 	if err != nil {
 		return fmt.Errorf("could not read nodes after resize for instance %d: %w", plan.InstanceID.ValueInt64(), err)
+	}
+
+	// 404 or 410 also passes the resize and the wait, without nodes there is nothing to verify
+	if len(data) == 0 {
+		return fmt.Errorf("could not resize extra disk for instance %d: instance not found", instanceID)
 	}
 
 	// An aborted resize also marks the nodes as configured, but keeps their old disk size

@@ -218,7 +218,7 @@ Changes to `instance_id` or `extra_disk_size` replace this resource. Changes to 
 * `sleep`           - (Optional) Configurable sleep time in seconds between retries for resizing the
                       disk. Default set to 30 seconds.
 * `timeout`         - (Optional) Configurable timeout time in seconds for the resize request and its
-                      retries. Default set to 1800 seconds. Waiting for all nodes to be configured
+                      retries, and for reading the nodes. Default set to 1800 seconds. Waiting for all nodes to be configured
                       has its own limit, see [Resize time].
 
   ***Note:*** `allow_downtime`, `sleep`, `timeout` only available from [v1.25.0].

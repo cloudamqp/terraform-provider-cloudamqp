@@ -39,6 +39,7 @@ type fakeExtraDiskAPI struct {
 	gone       bool           // the instance is deleted, everything responds 404
 	abort      bool           // the resize is aborted, nodes are configured but keep their size
 	waitPolls  []time.Time    // node polls while a resize is running
+	readErrors int            // 503 responses left for node reads
 	failWrite  map[string]any // body of the response to write calls
 	failStatus int            // status code of failWrite, 400 when not set
 }
@@ -79,6 +80,11 @@ func (f *fakeExtraDiskAPI) handle(w http.ResponseWriter, r *http.Request) {
 
 	switch {
 	case r.Method == http.MethodGet && r.URL.Path == basePath+"/nodes":
+		if f.readErrors > 0 {
+			f.readErrors--
+			writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "service unavailable"})
+			return
+		}
 		f.poll()
 		writeJSON(w, http.StatusOK, f.nodes)
 	case r.Method == http.MethodPut && r.URL.Path == basePath+"/disk":
@@ -475,4 +481,41 @@ func TestExtraDiskSize_Aborted(t *testing.T) {
 	if err := fake.checkAllConfigured()(nil); err != nil {
 		t.Error(err)
 	}
+}
+
+// TestExtraDiskSize_ReadRetry: a 503 during refresh is retried instead of failing the plan.
+func TestExtraDiskSize_ReadRetry(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+	config := extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`)
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: config,
+		},
+		{
+			PreConfig: func() {
+				fake.mu.Lock()
+				defer fake.mu.Unlock()
+				fake.readErrors = 1
+			},
+			Config:   config,
+			PlanOnly: true,
+		},
+	}, nil)
+}
+
+// TestExtraDiskSize_CreateInstanceGone: the resize and the wait pass on 404, create fails instead
+// of saving a resize that could not be verified.
+func TestExtraDiskSize_CreateInstanceGone(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+	fake.gone = true
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config:      extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`),
+			ExpectError: regexp.MustCompile(`instance\s+4567:\s+instance\s+not\s+found`),
+		},
+	}, nil)
 }
