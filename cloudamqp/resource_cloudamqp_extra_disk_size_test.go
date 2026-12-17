@@ -15,6 +15,7 @@ func TestAccExtraDiskSize_AWS_Basic(t *testing.T) {
 	var (
 		fileNames             = []string{"instance", "extra_disk_size"}
 		instanceResourceName  = "cloudamqp_instance.instance"
+		extraDiskResourceName = "cloudamqp_extra_disk_size.resize_disk"
 		dataNodesResourceName = "data.cloudamqp_nodes.nodes"
 
 		params = map[string]string{
@@ -36,6 +37,16 @@ func TestAccExtraDiskSize_AWS_Basic(t *testing.T) {
 					resource.TestCheckResourceAttr(instanceResourceName, "name", params["InstanceName"]),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.#", "1"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.disk_size", "10"),
+					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.additional_disk_size", "25"),
+				),
+			},
+			{
+				// Resize again with the same size, the API answers "No changes"
+				Config: configuration.GetTemplatedConfig(t, fileNames, params),
+				Taint:  []string{extraDiskResourceName},
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr(extraDiskResourceName, "extra_disk_size", "25"),
+					resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.0.additional_disk_size", "25"),
 					resource.TestCheckResourceAttr(dataNodesResourceName, "nodes.0.additional_disk_size", "25"),
 				),
 			},
