@@ -1,0 +1,305 @@
+package cloudamqp
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"regexp"
+	"slices"
+	"sync"
+	"testing"
+
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
+)
+
+// Unit tests for cloudamqp_extra_disk_size against a fake CloudAMQP API. Like the real API, a
+// resize with the current size answers "No changes", otherwise all nodes are marked as not
+// configured until the resize is done. Nodes are resized one at a time.
+
+const extraDiskTestInstanceID = 4567
+
+type fakeExtraDiskNode struct {
+	Name               string `json:"name"`
+	Configured         bool   `json:"configured"`
+	DiskSize           int64  `json:"disk_size"`
+	AdditionalDiskSize int64  `json:"additional_disk_size"`
+}
+
+type fakeExtraDiskAPI struct {
+	mu       sync.Mutex
+	requests []string // "METHOD path body" for write calls
+
+	nodes      []*fakeExtraDiskNode
+	resizeTime int            // number of node polls each node stays not configured after a resize
+	pending    []int          // polls left per node, nodes are resized in order
+	gone       bool           // the instance is deleted, everything responds 404
+	failWrite  map[string]any // body of the response to write calls
+	failStatus int            // status code of failWrite, 400 when not set
+}
+
+func newFakeExtraDiskAPI(t *testing.T, nodes int) (*fakeExtraDiskAPI, *httptest.Server) {
+	fake := &fakeExtraDiskAPI{resizeTime: 1}
+	for i := range nodes {
+		fake.nodes = append(fake.nodes, &fakeExtraDiskNode{
+			Name:       fmt.Sprintf("test-node-0%d", i+1),
+			Configured: true,
+			DiskSize:   10,
+		})
+	}
+	server := httptest.NewServer(http.HandlerFunc(fake.handle))
+	t.Cleanup(server.Close)
+	return fake, server
+}
+
+func (f *fakeExtraDiskAPI) handle(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	w.Header().Set("Content-Type", "application/json")
+	basePath := fmt.Sprintf("/api/instances/%d", extraDiskTestInstanceID)
+
+	var body map[string]any
+	if r.Method != http.MethodGet {
+		raw, _ := io.ReadAll(r.Body)
+		_ = json.Unmarshal(raw, &body)
+		recorded, _ := json.Marshal(body)
+		f.requests = append(f.requests, fmt.Sprintf("%s %s %s", r.Method, r.URL.Path, recorded))
+	}
+
+	if f.gone {
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "instance not found"})
+		return
+	}
+
+	switch {
+	case r.Method == http.MethodGet && r.URL.Path == basePath+"/nodes":
+		f.poll()
+		writeJSON(w, http.StatusOK, f.nodes)
+	case r.Method == http.MethodPut && r.URL.Path == basePath+"/disk":
+		if f.failWrite != nil {
+			status := f.failStatus
+			if status == 0 {
+				status = http.StatusBadRequest
+			}
+			writeJSON(w, status, f.failWrite)
+			return
+		}
+		size := int64(body["extra_disk_size"].(float64))
+		if size == f.nodes[0].AdditionalDiskSize {
+			writeJSON(w, http.StatusOK, map[string]any{"message": "No changes"})
+			return
+		}
+		f.pending = make([]int, len(f.nodes))
+		for i, node := range f.nodes {
+			node.Configured = false
+			node.AdditionalDiskSize = size
+			f.pending[i] = f.resizeTime
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"message": "Disk resize started."})
+	default:
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "not found"})
+	}
+}
+
+// poll moves the resize forward, one node at a time
+func (f *fakeExtraDiskAPI) poll() {
+	for i, node := range f.nodes {
+		if node.Configured {
+			continue
+		}
+		if f.pending[i] > 0 {
+			f.pending[i]--
+			return
+		}
+		node.Configured = true
+		return
+	}
+}
+
+func (f *fakeExtraDiskAPI) checkRequests(expected ...string) resource.TestCheckFunc {
+	return func(_ *terraform.State) error {
+		f.mu.Lock()
+		defer f.mu.Unlock()
+		if !slices.Equal(f.requests, expected) {
+			return fmt.Errorf("unexpected requests\nwant: %q\n got: %q", expected, f.requests)
+		}
+		return nil
+	}
+}
+
+func (f *fakeExtraDiskAPI) checkAllConfigured() resource.TestCheckFunc {
+	return func(_ *terraform.State) error {
+		f.mu.Lock()
+		defer f.mu.Unlock()
+		for _, node := range f.nodes {
+			if !node.Configured {
+				return fmt.Errorf("expected create to wait until all nodes are configured, %s is not", node.Name)
+			}
+		}
+		return nil
+	}
+}
+
+func extraDiskUnitTest(t *testing.T, steps []resource.TestStep, checkDestroy resource.TestCheckFunc) {
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV5ProviderFactories: muxProviderFactories(http.DefaultClient),
+		Steps:                    steps,
+		CheckDestroy:             checkDestroy,
+	})
+}
+
+func extraDiskResourceConfig(baseURL, attributes string) string {
+	return fmt.Sprintf(`
+provider "cloudamqp" {
+  apikey  = "test"
+  baseurl = %q
+}
+
+resource "cloudamqp_extra_disk_size" "disk" {
+  instance_id = %d
+  sleep       = 1
+%s
+}
+`, baseURL, extraDiskTestInstanceID, attributes)
+}
+
+const extraDiskResourceName = "cloudamqp_extra_disk_size.disk"
+
+var extraDiskPath = fmt.Sprintf("/api/instances/%d/disk", extraDiskTestInstanceID)
+
+func extraDiskRequest(size int, allowDowntime bool) string {
+	return fmt.Sprintf(`PUT %s {"allow_downtime":%t,"extra_disk_size":%d}`, extraDiskPath, allowDowntime, size)
+}
+
+// TestExtraDiskSize_Create: create resizes the disk, waits until all nodes are configured and saves
+// the nodes. Destroy only removes the resource from the state, the backend has no delete route.
+func TestExtraDiskSize_Create(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 3)
+	fake.resizeTime = 2
+	config := extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`)
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: config,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(extraDiskRequest(25, false)),
+				fake.checkAllConfigured(),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "id", fmt.Sprint(extraDiskTestInstanceID)),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "instance_id", fmt.Sprint(extraDiskTestInstanceID)),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "extra_disk_size", "25"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "allow_downtime", "false"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "sleep", "1"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "timeout", "1800"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.#", "3"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.0.name", "test-node-01"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.0.disk_size", "10"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.0.additional_disk_size", "25"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.2.name", "test-node-03"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.2.additional_disk_size", "25"),
+			),
+		},
+		{
+			Config:   config,
+			PlanOnly: true,
+		},
+	}, fake.checkRequests(extraDiskRequest(25, false)))
+}
+
+// TestExtraDiskSize_AllowDowntime: allow_downtime is sent with the resize.
+func TestExtraDiskSize_AllowDowntime(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: extraDiskResourceConfig(server.URL, `
+  extra_disk_size = 50
+  allow_downtime  = true
+`),
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(extraDiskRequest(50, true)),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "allow_downtime", "true"),
+			),
+		},
+	}, nil)
+}
+
+// TestExtraDiskSize_ChangeSize: a new size replaces the resource, which resizes the disk again.
+func TestExtraDiskSize_ChangeSize(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`),
+		},
+		{
+			Config: extraDiskResourceConfig(server.URL, `  extra_disk_size = 50`),
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(extraDiskRequest(25, false), extraDiskRequest(50, false)),
+				fake.checkAllConfigured(),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "extra_disk_size", "50"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.0.additional_disk_size", "50"),
+			),
+		},
+	}, nil)
+}
+
+// TestExtraDiskSize_NoChanges: when the disk already has the size, the API answers "No changes"
+// and create finishes without waiting. This is also how a new apply recovers after a timeout.
+func TestExtraDiskSize_NoChanges(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+	fake.nodes[0].AdditionalDiskSize = 25
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`),
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(extraDiskRequest(25, false)),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.0.additional_disk_size", "25"),
+			),
+		},
+	}, nil)
+}
+
+// TestExtraDiskSize_ResizeError: an error from the API fails the create.
+func TestExtraDiskSize_ResizeError(t *testing.T) {
+	t.Parallel()
+
+	for name, tc := range map[string]struct {
+		status int
+		body   map[string]any
+		want   string
+	}{
+		"downtime required": {
+			status: http.StatusBadRequest,
+			body: map[string]any{"error_code": 40008, "error": "Some servers require downtime to proceed " +
+				"with the operation, to proceed set the option allow_downtime=true"},
+			want: `set the option allow_downtime=true`,
+		},
+		"resize in progress": {
+			status: http.StatusConflict,
+			body:   map[string]any{"error": "A disk resize is already in progress"},
+			want:   `A disk resize is already in progress`,
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			fake, server := newFakeExtraDiskAPI(t, 1)
+			fake.failWrite = tc.body
+			fake.failStatus = tc.status
+
+			extraDiskUnitTest(t, []resource.TestStep{
+				{
+					Config:      extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`),
+					ExpectError: regexp.MustCompile(tc.want),
+				},
+			}, nil)
+		})
+	}
+}
