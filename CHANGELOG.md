@@ -8,6 +8,7 @@ FEATURES:
   * Resources:
     * `cloudamqp_security_firewall` ([#569])
     * `cloudamqp_plugin` and `cloudamqp_plugin_community` ([#568])
+    * `cloudamqp_extra_disk_size` ([#592])
   * Data sources:
     * `cloudamqp_plugins` and `cloudamqp_plugins_community` ([#568])
 
@@ -18,13 +19,19 @@ IMPROVEMENTS:
 * resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Create with `enabled = false` now disables the plugin in the same apply ([#568])
 * resource/cloudamqp_plugin: Disabling or destroying a required plugin now gives a warning, the backend keeps it enabled ([#568])
 * resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Changing only `sleep`, `timeout` or `timeouts` no longer calls the backend ([#568])
+* resource/cloudamqp_extra_disk_size: Changing only `allow_downtime`, `sleep` or `timeout` no longer calls the backend ([#592])
+* resource/cloudamqp_extra_disk_size: Apply fails when the nodes do not get the requested size, for example after an aborted resize ([#592])
+* resource/cloudamqp_extra_disk_size: `extra_disk_size` and `timeout` are validated at plan time ([#592])
 
 BUG FIXES:
 
 * resource/cloudamqp_plugin and resource/cloudamqp_plugin_community: Removed from state when the instance is deleted outside of Terraform, instead of waiting until the timeout on delete ([#568])
+* resource/cloudamqp_extra_disk_size: Wait up to 3 hours for all nodes to be configured, instead of stopping after 20 minutes ([#592])
+* resource/cloudamqp_extra_disk_size: Removed from state when the instance is deleted outside of Terraform ([#592])
 
 [#568]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/568
 [#569]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/569
+[#592]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/592
 
 ## 1.53.0 (13 Nov, 2026)
 
