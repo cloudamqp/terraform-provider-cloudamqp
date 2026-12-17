@@ -116,6 +116,7 @@ func (p *cloudamqpProvider) Resources(_ context.Context) []func() resource.Resou
 		NewAwsEventBridgeResource,
 		NewCustomCertificateResource,
 		NewCustomDomainResource,
+		NewExtraDiskSizeResource,
 		NewFirewallResource,
 		NewIntegrationLogResource,
 		NewIntegrationLogAgentResource,
@@ -174,7 +175,6 @@ func Provider(v string, client *http.Client) *schemaSdk.Provider {
 			"cloudamqp_notifications": dataSourceNotifications(),
 		},
 		ResourcesMap: map[string]*schemaSdk.Resource{
-			"cloudamqp_extra_disk_size":               resourceExtraDiskSize(),
 			"cloudamqp_instance":                      resourceInstance(),
 			"cloudamqp_integration_metric_prometheus": resourceIntegrationMetricPrometheus(),
 			"cloudamqp_privatelink_aws":               resourcePrivateLinkAws(),
