@@ -304,3 +304,33 @@ func TestExtraDiskSize_ResizeError(t *testing.T) {
 		})
 	}
 }
+
+// TestExtraDiskSize_NoSleep: sleep = 0 polls without a pause, like SDK v2.
+func TestExtraDiskSize_NoSleep(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+	fake.resizeTime = 2
+	config := fmt.Sprintf(`
+provider "cloudamqp" {
+  apikey  = "test"
+  baseurl = %q
+}
+
+resource "cloudamqp_extra_disk_size" "disk" {
+  instance_id     = %d
+  extra_disk_size = 25
+  sleep           = 0
+}
+`, server.URL, extraDiskTestInstanceID)
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: config,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(extraDiskRequest(25, false)),
+				fake.checkAllConfigured(),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "sleep", "0"),
+			),
+		},
+	}, nil)
+}

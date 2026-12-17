@@ -94,9 +94,6 @@ func (r *extraDiskSizeResource) Schema(ctx context.Context, req resource.SchemaR
 				Computed:    true,
 				Default:     int64default.StaticInt64(30),
 				Description: "Sleep time in seconds between retries for disk resize polling",
-				Validators: []validator.Int64{
-					int64validator.AtLeast(1),
-				},
 			},
 			"timeout": schema.Int64Attribute{
 				Optional:    true,
