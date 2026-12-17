@@ -180,6 +180,9 @@ resource "cloudamqp_security_firewall" "this" {
 If all rules are removed outside of Terraform, the next plan shows an update in place that adds the
 rules from the configuration again.
 
+Destroying the resource also closes the firewall, see [Destroy the resource]. Leave out the rules to
+keep the closed firewall managed by Terraform, or remove the resource to stop managing it.
+
 ## Destroy the resource
 
 From [v1.33.0] when destroying this resource the firewall on the servers will be removed. I.e. the
@@ -198,8 +201,8 @@ rules {
 
 ## Enable faster instance destroy
 
-When running `terraform destroy` this resource will try to configure the firewall with default rules
-before deleting `cloudamqp_instance`. This is not necessary since the servers will be deleted.
+When running `terraform destroy` this resource will try to close the firewall before deleting
+`cloudamqp_instance`. This is not necessary since the servers will be deleted.
 
 Set `enable_faster_instance_destroy` to ***true*** in the provider configuration to skip this.
 
@@ -257,6 +260,7 @@ The provider from [v1.15.2] will start to warn about using this.
  </details>
 
 [Close the firewall]: #close-the-firewall
+[Destroy the resource]: #destroy-the-resource
 [CloudAMQP API list instances]: https://docs.cloudamqp.com/index.html#tag/instances/get/instances
 [v1.15.1]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.15.1
 [v1.15.2]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.15.2

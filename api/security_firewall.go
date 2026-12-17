@@ -47,7 +47,7 @@ func (api *API) ReadFirewallSettings(ctx context.Context, instanceID int64, slee
 	}
 
 	tflog.Info(ctx, fmt.Sprintf("method=GET path=%s data=%+v ", path, data))
-	// Only a 404 gives no data, an empty list means the firewall is closed
+	// Only a 404 or 410 gives no data, an empty list means the firewall is closed
 	if data == nil {
 		return nil, nil
 	}
@@ -78,7 +78,8 @@ func (api *API) DeleteFirewallSettings(ctx context.Context, instanceID int64, pa
 		path   = fmt.Sprintf("/api/instances/%d/security/firewall", instanceID)
 	)
 
-	// Deleting replaces the rules with an empty list
+	// Deleting replaces the rules with an empty list. Use PUT, not DELETE: the backend DELETE
+	// accepts a body with rules, which is to be fixed in the backend.
 	tflog.Info(ctx, fmt.Sprintf("method=PUT path=%s params=%+v ", path, params))
 	return api.callWithRetry(ctx, api.sling.New().Put(path).BodyJSON(params), retryRequest{
 		functionName: "DeleteFirewallSettings",
