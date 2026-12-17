@@ -167,6 +167,13 @@ func (r *extraDiskSizeResource) Read(ctx context.Context, req resource.ReadReque
 		return
 	}
 
+	// Resource drift: instance not found (404 or 410), trigger re-creation
+	if data == nil {
+		tflog.Info(ctx, fmt.Sprintf("instance not found (404 or 410), extra disk will be recreated: %d", state.InstanceID.ValueInt64()))
+		resp.State.RemoveResource(ctx)
+		return
+	}
+
 	nodeValues := make([]attr.Value, len(data))
 	for i, node := range data {
 		nodeValues[i] = types.ObjectValueMust(

@@ -409,3 +409,31 @@ func TestExtraDiskSize_OnlyOptionsChanged(t *testing.T) {
 		},
 	}, nil)
 }
+
+// TestExtraDiskSize_InstanceGone: when the instance is deleted outside of Terraform, the resource is
+// removed from the state and the plan creates it again.
+func TestExtraDiskSize_InstanceGone(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`),
+		},
+		{
+			PreConfig: func() {
+				fake.mu.Lock()
+				defer fake.mu.Unlock()
+				fake.gone = true
+			},
+			RefreshState: true,
+			Check: func(s *terraform.State) error {
+				if _, ok := s.RootModule().Resources[extraDiskResourceName]; ok {
+					return fmt.Errorf("expected %s to be removed from the state", extraDiskResourceName)
+				}
+				return nil
+			},
+			ExpectNonEmptyPlan: true,
+		},
+	}, nil)
+}
