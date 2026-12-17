@@ -376,3 +376,36 @@ func TestExtraDiskSize_TimeoutOnlyLimitsResize(t *testing.T) {
 		}, nil)
 	})
 }
+
+// TestExtraDiskSize_OnlyOptionsChanged: changing allow_downtime, sleep or timeout updates the state
+// without a resize request, they only matter for the next resize.
+func TestExtraDiskSize_OnlyOptionsChanged(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+	changed := extraDiskResourceConfig(server.URL, `
+  extra_disk_size = 25
+  allow_downtime  = true
+  timeout         = 600
+`)
+
+	extraDiskUnitTest(t, []resource.TestStep{
+		{
+			Config: extraDiskResourceConfig(server.URL, `  extra_disk_size = 25`),
+		},
+		{
+			Config: changed,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				fake.checkRequests(extraDiskRequest(25, false)),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "allow_downtime", "true"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "timeout", "600"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "id", fmt.Sprint(extraDiskTestInstanceID)),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.#", "1"),
+				resource.TestCheckResourceAttr(extraDiskResourceName, "nodes.0.additional_disk_size", "25"),
+			),
+		},
+		{
+			Config:   changed,
+			PlanOnly: true,
+		},
+	}, nil)
+}

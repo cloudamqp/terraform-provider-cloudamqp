@@ -14,10 +14,12 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
 var (
@@ -107,6 +109,9 @@ func (r *extraDiskSizeResource) Schema(ctx context.Context, req resource.SchemaR
 			"nodes": schema.ListAttribute{
 				Computed:    true,
 				Description: "Nodes and resulting disk sizes",
+				PlanModifiers: []planmodifier.List{
+					listplanmodifier.UseStateForUnknown(),
+				},
 				ElementType: types.ObjectType{
 					AttrTypes: map[string]attr.Type{
 						"name":                 types.StringType,
@@ -184,17 +189,18 @@ func (r *extraDiskSizeResource) Read(ctx context.Context, req resource.ReadReque
 }
 
 func (r *extraDiskSizeResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	var plan extraDiskSizeResourceModel
+	var plan, state extraDiskSizeResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	if err := r.applyResize(ctx, &plan); err != nil {
-		resp.Diagnostics.AddError("Error Updating Extra Disk", err.Error())
-		return
-	}
-
+	// instance_id and extra_disk_size require replace, so only allow_downtime, sleep or timeout
+	// changed. They only matter for the next resize, nothing to send to the backend.
+	tflog.Info(ctx, fmt.Sprintf("only options changed for extra disk on instance %d, skipping API call", plan.InstanceID.ValueInt64()))
+	plan.ID = state.ID
+	plan.Nodes = state.Nodes
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 
