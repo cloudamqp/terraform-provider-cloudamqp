@@ -1,6 +1,7 @@
 package cloudamqp
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -12,6 +13,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/cloudamqp/terraform-provider-cloudamqp/api"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	fwresource "github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 )
@@ -541,4 +547,50 @@ func TestExtraDiskSize_ReadAfterWaitTimeout(t *testing.T) {
 			ExpectError: regexp.MustCompile(`could\s+not\s+read\s+nodes\s+after\s+resize`),
 		},
 	}, nil)
+}
+
+// TestExtraDiskSize_ReadOldState: state written before v1.25.0 has no allow_downtime, sleep or
+// timeout. Read fills in the defaults instead of using a timeout of 0. Calls Read directly, the
+// test framework cannot write such a state.
+func TestExtraDiskSize_ReadOldState(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	fake, server := newFakeExtraDiskAPI(t, 1)
+	fake.nodes[0].AdditionalDiskSize = 25
+
+	r := &extraDiskSizeResource{client: api.New(server.URL, "test", "test", http.DefaultClient)}
+	var schemaResp fwresource.SchemaResponse
+	r.Schema(ctx, fwresource.SchemaRequest{}, &schemaResp)
+
+	state := tfsdk.State{
+		Schema: schemaResp.Schema,
+		Raw:    tftypes.NewValue(schemaResp.Schema.Type().TerraformType(ctx), nil),
+	}
+	for attr, value := range map[string]any{
+		"id":              fmt.Sprint(extraDiskTestInstanceID),
+		"instance_id":     int64(extraDiskTestInstanceID),
+		"extra_disk_size": int64(25),
+	} {
+		if diags := state.SetAttribute(ctx, path.Root(attr), value); diags.HasError() {
+			t.Fatalf("set %s: %v", attr, diags)
+		}
+	}
+
+	resp := fwresource.ReadResponse{State: state}
+	r.Read(ctx, fwresource.ReadRequest{State: state}, &resp)
+	if resp.Diagnostics.HasError() {
+		t.Fatalf("unexpected error: %v", resp.Diagnostics)
+	}
+
+	var got extraDiskSizeResourceModel
+	if diags := resp.State.Get(ctx, &got); diags.HasError() {
+		t.Fatalf("get state: %v", diags)
+	}
+	if got.AllowDowntime.ValueBool() || got.Sleep.ValueInt64() != 30 || got.Timeout.ValueInt64() != 1800 {
+		t.Errorf("expected defaults allow_downtime=false sleep=30 timeout=1800, got %s %s %s",
+			got.AllowDowntime, got.Sleep, got.Timeout)
+	}
+	if len(got.Nodes.Elements()) != 1 {
+		t.Errorf("expected 1 node, got %s", got.Nodes)
+	}
 }

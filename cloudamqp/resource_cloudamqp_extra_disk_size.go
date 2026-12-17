@@ -90,19 +90,19 @@ func (r *extraDiskSizeResource) Schema(ctx context.Context, req resource.SchemaR
 			"allow_downtime": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
-				Default:     booldefault.StaticBool(false),
+				Default:     booldefault.StaticBool(extraDiskDefaultAllowDowntime),
 				Description: "When resizing disk, allow cluster downtime to do so",
 			},
 			"sleep": schema.Int64Attribute{
 				Optional:    true,
 				Computed:    true,
-				Default:     int64default.StaticInt64(30),
+				Default:     int64default.StaticInt64(extraDiskDefaultSleep),
 				Description: "Sleep time in seconds between retries for disk resize polling",
 			},
 			"timeout": schema.Int64Attribute{
 				Optional:    true,
 				Computed:    true,
-				Default:     int64default.StaticInt64(1800),
+				Default:     int64default.StaticInt64(extraDiskDefaultTimeout),
 				Description: "Timeout in seconds for the resize request and for reading the nodes. Waiting for all nodes to be configured has its own limit of 3 hours",
 				Validators: []validator.Int64{
 					int64validator.AtLeast(1),
@@ -157,6 +157,18 @@ func (r *extraDiskSizeResource) Read(ctx context.Context, req resource.ReadReque
 		return
 	}
 
+	// State written before v1.25.0 has no allow_downtime, sleep or timeout, and defaults only
+	// apply to plans. A null timeout would read as 0 and expire the context at once.
+	if state.AllowDowntime.IsNull() {
+		state.AllowDowntime = types.BoolValue(extraDiskDefaultAllowDowntime)
+	}
+	if state.Sleep.IsNull() {
+		state.Sleep = types.Int64Value(extraDiskDefaultSleep)
+	}
+	if state.Timeout.IsNull() {
+		state.Timeout = types.Int64Value(extraDiskDefaultTimeout)
+	}
+
 	// callWithRetry only retries 429, 503 and backend timeouts with a deadline
 	timeoutCtx, cancel := context.WithTimeout(ctx, time.Duration(state.Timeout.ValueInt64())*time.Second)
 	defer cancel()
@@ -200,6 +212,12 @@ func (r *extraDiskSizeResource) Delete(ctx context.Context, req resource.DeleteR
 	// No delete route exists in backend; this resource is state-only on destroy.
 	resp.State.RemoveResource(ctx)
 }
+
+const (
+	extraDiskDefaultAllowDowntime = false
+	extraDiskDefaultSleep         = 30
+	extraDiskDefaultTimeout       = 1800
+)
 
 // extraDiskWaitTimeout is how long to wait for all nodes to be configured after a resize. A swap
 // copies all data to a new disk one node at a time, recommended minimum for a cluster is 3 hours.
