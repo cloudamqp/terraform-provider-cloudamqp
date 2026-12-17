@@ -594,3 +594,39 @@ func TestExtraDiskSize_ReadOldState(t *testing.T) {
 		t.Errorf("expected 1 node, got %s", got.Nodes)
 	}
 }
+
+// TestExtraDiskSize_Validation: an unsupported size or a timeout below 1 fails the plan without
+// calling the API.
+func TestExtraDiskSize_Validation(t *testing.T) {
+	t.Parallel()
+
+	for name, tc := range map[string]struct {
+		attributes string
+		want       string
+	}{
+		"unsupported size": {
+			attributes: `  extra_disk_size = 30`,
+			want:       `extra_disk_size\s+value\s+must\s+be\s+one\s+of`,
+		},
+		"timeout below 1": {
+			attributes: "  extra_disk_size = 25\n  timeout         = 0\n",
+			want:       `timeout\s+value\s+must\s+be\s+at\s+least\s+1`,
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			fake, server := newFakeExtraDiskAPI(t, 1)
+
+			extraDiskUnitTest(t, []resource.TestStep{
+				{
+					Config:      extraDiskResourceConfig(server.URL, tc.attributes),
+					ExpectError: regexp.MustCompile(tc.want),
+				},
+			}, nil)
+
+			if err := fake.checkRequests()(nil); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+}
