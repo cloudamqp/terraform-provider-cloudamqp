@@ -20,15 +20,19 @@ proceed to try and resize the disk without downtime, available for *AWS*, *GCE* 
 
 `allow_downtime` also makes it possible to circumvent the rate limit or shrink the disk.
 
-| Cloud Platform        | allow_downtime=false | allow_downtime=true           | Possible to resize |
-|-----------------------|----------------------|-------------------------------|--------------------|
-| amazon-web-services   | Expand current disk* | Try to expand, otherwise swap | Every 6 hours       |
-| google-compute-engine | Expand current disk* | Try to expand, otherwise swap | Every 4 hours       |
-| azure-arm             | Expand current disk* | Expand current disk           | No time rate limit |
+| Cloud Platform        | allow_downtime=false | allow_downtime=true           | Possible to resize            |
+|-----------------------|----------------------|-------------------------------|-------------------------------|
+| amazon-web-services   | Expand current disk* | Try to expand, otherwise swap | 4 times in a rolling 24 hours |
+| google-compute-engine | Expand current disk* | Try to expand, otherwise swap | 2 times in 4 hours            |
+| azure-arm             | Expand current disk* | Expand current disk           | No time rate limit            |
 
 *Preferred method to use.
 
--> **Note:** Due to restrictions from cloud providers, it's only possible to resize the disk after the rate limit. See `Possible to resize` column above for the different cloud platforms.
+-> **Note:** Due to restrictions from cloud providers, the number of resizes without downtime is
+limited. See `Possible to resize` column above for the different cloud platforms. When the limit
+is reached, a resize with `allow_downtime` set to false fails with an error that says when the next
+resize is possible. With `allow_downtime` set to true the disk is swapped instead. A swap, for
+example when shrinking the disk, starts a new count.
 
 -> **Note:** Shrinking the disk will always need to swap the old disk to a new one and require
 `allow_downtime` set to *true*.
@@ -233,7 +237,8 @@ and waits for the nodes again.
 
 The backend can abort a resize, for example:
 
-* `allow_downtime` set to false and the cloud provider rate limit is hit.
+* The cloud provider rate limit is hit during the resize, with `allow_downtime` set to false. The
+  backend checks the limit before it starts, so this is rare.
 * A shrink (needs `allow_downtime` set to true) where the stored data does not fit on the smaller
   disk.
 
