@@ -28,6 +28,20 @@ func NewAlarmsDataSource() datasource.DataSource {
 	return &alarmsDataSource{}
 }
 
+var alarmObjectType = types.ObjectType{AttrTypes: map[string]attr.Type{
+	"alarm_id":          types.Int64Type,
+	"type":              types.StringType,
+	"enabled":           types.BoolType,
+	"reminder_interval": types.Int64Type,
+	"value_threshold":   types.Int64Type,
+	"value_calculation": types.StringType,
+	"time_threshold":    types.Int64Type,
+	"vhost_regex":       types.StringType,
+	"queue_regex":       types.StringType,
+	"message_type":      types.StringType,
+	"recipients":        types.ListType{ElemType: types.Int64Type},
+}}
+
 type alarmsDataSourceModel struct {
 	ID         types.String `tfsdk:"id"`
 	InstanceID types.Int64  `tfsdk:"instance_id"`
@@ -40,20 +54,6 @@ func (d *alarmsDataSource) Metadata(_ context.Context, req datasource.MetadataRe
 }
 
 func (d *alarmsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	alarmObjectType := types.ObjectType{AttrTypes: map[string]attr.Type{
-		"alarm_id":          types.Int64Type,
-		"type":              types.StringType,
-		"enabled":           types.BoolType,
-		"reminder_interval": types.Int64Type,
-		"value_threshold":   types.Int64Type,
-		"value_calculation": types.StringType,
-		"time_threshold":    types.Int64Type,
-		"vhost_regex":       types.StringType,
-		"queue_regex":       types.StringType,
-		"message_type":      types.StringType,
-		"recipients":        types.ListType{ElemType: types.Int64Type},
-	}}
-
 	resp.Schema = schema.Schema{
 		Description: "Use this data source to retrieve alarms for an instance.",
 		Attributes: map[string]schema.Attribute{
@@ -67,7 +67,7 @@ func (d *alarmsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 			},
 			"type": schema.StringAttribute{
 				Optional:    true,
-				Description: "Type of the alarm",
+				Description: "Filter alarms by type",
 				Validators: []validator.String{
 					stringvalidator.OneOf(
 						"cpu", "memory", "disk", "disk_auto_resize", "queue", "connection",
@@ -126,20 +126,6 @@ func (d *alarmsDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 	} else {
 		state.ID = types.StringValue(fmt.Sprintf("%d.alarms", instanceID))
 	}
-
-	alarmObjectType := types.ObjectType{AttrTypes: map[string]attr.Type{
-		"alarm_id":          types.Int64Type,
-		"type":              types.StringType,
-		"enabled":           types.BoolType,
-		"reminder_interval": types.Int64Type,
-		"value_threshold":   types.Int64Type,
-		"value_calculation": types.StringType,
-		"time_threshold":    types.Int64Type,
-		"vhost_regex":       types.StringType,
-		"queue_regex":       types.StringType,
-		"message_type":      types.StringType,
-		"recipients":        types.ListType{ElemType: types.Int64Type},
-	}}
 
 	values := make([]attr.Value, 0, len(filtered))
 	for _, a := range filtered {
