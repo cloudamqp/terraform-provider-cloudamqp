@@ -6,7 +6,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 )
 
-// TestAccAlarmsDataSource_Basic: List all alarms and alarms of one type for an instance.
+// TestAccAlarmsDataSource_Basic: List all alarms and alarms of one type for an instance. The
+// disk_auto_resize alarm covers allow_downtime and max_disk_size.
 func TestAccAlarmsDataSource_Basic(t *testing.T) {
 	t.Parallel()
 
@@ -14,6 +15,7 @@ func TestAccAlarmsDataSource_Basic(t *testing.T) {
 		instanceResourceName  = "cloudamqp_instance.instance"
 		allAlarmsDataSource   = "data.cloudamqp_alarms.all"
 		queueAlarmsDataSource = "data.cloudamqp_alarms.queue"
+		resizeAlarmDataSource = "data.cloudamqp_alarms.disk_auto_resize"
 
 		config = `
 			resource "cloudamqp_instance" "instance" {
@@ -41,15 +43,36 @@ func TestAccAlarmsDataSource_Basic(t *testing.T) {
 				recipients        = [data.cloudamqp_notification.default_recipient.id]
 			}
 
+			resource "cloudamqp_alarm" "disk_auto_resize" {
+				instance_id       = cloudamqp_instance.instance.id
+				type              = "disk_auto_resize"
+				enabled           = true
+				time_threshold    = 600
+				value_threshold   = 5
+				value_calculation = "percentage"
+				allow_downtime    = true
+				max_disk_size     = 500
+				recipients        = [data.cloudamqp_notification.default_recipient.id]
+
+				# VCR matches on method and path, so the POSTs must run in a fixed order
+				depends_on = [cloudamqp_alarm.queue]
+			}
+
 			data "cloudamqp_alarms" "all" {
 				instance_id = cloudamqp_instance.instance.id
-				depends_on  = [cloudamqp_alarm.queue]
+				depends_on  = [cloudamqp_alarm.disk_auto_resize]
 			}
 
 			data "cloudamqp_alarms" "queue" {
 				instance_id = cloudamqp_instance.instance.id
 				type        = "queue"
-				depends_on  = [cloudamqp_alarm.queue]
+				depends_on  = [cloudamqp_alarm.disk_auto_resize]
+			}
+
+			data "cloudamqp_alarms" "disk_auto_resize" {
+				instance_id = cloudamqp_instance.instance.id
+				type        = "disk_auto_resize"
+				depends_on  = [cloudamqp_alarm.disk_auto_resize]
 			}
 		`
 	)
@@ -72,6 +95,10 @@ func TestAccAlarmsDataSource_Basic(t *testing.T) {
 					resource.TestCheckTypeSetElemNestedAttrs(allAlarmsDataSource, "alarms.*", map[string]string{
 						"type": "notice",
 					}),
+					resource.TestCheckTypeSetElemNestedAttrs(allAlarmsDataSource, "alarms.*", map[string]string{
+						"type":          "disk_auto_resize",
+						"max_disk_size": "500",
+					}),
 					// Only the queue alarm
 					resource.TestCheckResourceAttr(queueAlarmsDataSource, "type", "queue"),
 					resource.TestCheckResourceAttr(queueAlarmsDataSource, "alarms.#", "1"),
@@ -88,6 +115,15 @@ func TestAccAlarmsDataSource_Basic(t *testing.T) {
 					resource.TestCheckResourceAttr(queueAlarmsDataSource, "alarms.0.recipients.#", "1"),
 					resource.TestCheckResourceAttrPair(queueAlarmsDataSource, "alarms.0.recipients.0",
 						"data.cloudamqp_notification.default_recipient", "id"),
+					resource.TestCheckNoResourceAttr(queueAlarmsDataSource, "alarms.0.allow_downtime"),
+					resource.TestCheckNoResourceAttr(queueAlarmsDataSource, "alarms.0.max_disk_size"),
+					// Only the disk_auto_resize alarm
+					resource.TestCheckResourceAttr(resizeAlarmDataSource, "alarms.#", "1"),
+					resource.TestCheckResourceAttrPair(resizeAlarmDataSource, "alarms.0.alarm_id",
+						"cloudamqp_alarm.disk_auto_resize", "id"),
+					resource.TestCheckResourceAttr(resizeAlarmDataSource, "alarms.0.value_calculation", "percentage"),
+					resource.TestCheckResourceAttr(resizeAlarmDataSource, "alarms.0.allow_downtime", "true"),
+					resource.TestCheckResourceAttr(resizeAlarmDataSource, "alarms.0.max_disk_size", "500"),
 				),
 			},
 		},

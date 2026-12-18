@@ -50,10 +50,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - e1a9503c-d4a9-466d-a099-413b00f5055f
+                - 282d41ab-89c1-47b4-ad33-3f069c38d0d9
         status: 200 OK
         code: 200
-        duration: 15.662339ms
+        duration: 6.911518ms
     - id: 1
       request:
         proto: HTTP/1.1
@@ -103,10 +103,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 803bf384-4278-4468-8163-fe1b7ef31308
+                - eb411f8a-9151-48a8-8610-e3b71052ce0e
         status: 200 OK
         code: 200
-        duration: 9.186816ms
+        duration: 5.310102ms
     - id: 2
       request:
         proto: HTTP/1.1
@@ -156,10 +156,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 32455e2f-7ceb-463a-8818-addc3de3a092
+                - 9f541837-b342-49d3-a49e-ff48e42bb6a3
         status: 200 OK
         code: 200
-        duration: 7.235492ms
+        duration: 6.493137ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -209,10 +209,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 751094f0-d0e3-42f6-be55-4e5971539c1c
+                - 538a95f5-1b3a-4a5b-a5cd-a4ce6c51513e
         status: 200 OK
         code: 200
-        duration: 5.894462ms
+        duration: 9.370654ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -262,10 +262,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 7de044c1-9ffc-4e41-aee5-80cfc18075d1
+                - 25f768e2-a4c6-4216-b5c8-34efa9f561fa
         status: 200 OK
         code: 200
-        duration: 6.805137ms
+        duration: 7.325069ms
     - id: 5
       request:
         proto: HTTP/1.1
@@ -315,10 +315,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 50269fe7-c302-43df-b5f1-eccdc387ad6f
+                - a006900d-c67a-4ade-9412-e73c2ccb40b8
         status: 200 OK
         code: 200
-        duration: 6.007255ms
+        duration: 6.359976ms
     - id: 6
       request:
         proto: HTTP/1.1
@@ -348,14 +348,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 250
+        content_length: 253
         uncompressed: false
-        body: '{"id":124,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"REDACTED","url":"amqps://oktdloom:***@dev-tiny-azure-quail.rmq4.dev.cloudamqp.com/oktdloom"}'
+        body: '{"id":126,"message":"Your dedicated instance will be available within a couple of minutes","apikey":"REDACTED","url":"amqps://aecgdtpz:***@dev-athletic-maroon-clam.rmq.dev.cloudamqp.com/aecgdtpz"}'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "250"
+                - "253"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -371,10 +371,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 56a08ce0-198e-4128-9e16-d31373360810
+                - 9906498a-d5b5-424e-b6d5-02ba9ba31787
         status: 200 OK
         code: 200
-        duration: 176.856415ms
+        duration: 53.199699ms
     - id: 7
       request:
         proto: HTTP/1.1
@@ -393,7 +393,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124
+        url: http://localhost:9393/api/instances/126
         method: GET
       response:
         proto: HTTP/1.1
@@ -401,14 +401,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 821
+        content_length: 840
         uncompressed: false
-        body: '{"id":124,"name":"TestAccAlarmsDataSource_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["vcr-test"],"providerid":"773ee740-9a71-4c82-8a2f-017033ba0a28","ready":true,"backend":"rabbitmq","nodes":1,"url":"amqps://oktdloom:***@dev-tiny-azure-quail.rmq4.dev.cloudamqp.com/oktdloom","apikey":"REDACTED","urls":{"external":"amqps://oktdloom:***@dev-tiny-azure-quail.rmq4.dev.cloudamqp.com/oktdloom","internal":"amqp://oktdloom:***@dev-tiny-azure-quail.in.rmq4.dev.cloudamqp.com/oktdloom"},"rmq_version":"4.4.1","cluster_name":"dev-tiny-azure-quail","hostname_external":"dev-tiny-azure-quail.rmq4.dev.cloudamqp.com","hostname_internal":"dev-tiny-azure-quail.in.rmq4.dev.cloudamqp.com"}'
+        body: '{"id":126,"name":"TestAccAlarmsDataSource_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["vcr-test"],"providerid":"94705a5f-0f43-466f-8612-11104abf7c0c","ready":true,"backend":"rabbitmq","nodes":1,"url":"amqps://aecgdtpz:***@dev-athletic-maroon-clam.rmq.dev.cloudamqp.com/aecgdtpz","apikey":"REDACTED","urls":{"external":"amqps://aecgdtpz:***@dev-athletic-maroon-clam.rmq.dev.cloudamqp.com/aecgdtpz","internal":"amqp://aecgdtpz:***@dev-athletic-maroon-clam.in.rmq.dev.cloudamqp.com/aecgdtpz"},"rmq_version":"4.4.1","cluster_name":"dev-athletic-maroon-clam","hostname_external":"dev-athletic-maroon-clam.rmq.dev.cloudamqp.com","hostname_internal":"dev-athletic-maroon-clam.in.rmq.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "821"
+                - "840"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -424,10 +424,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 6b809a46-5aa8-466a-8af1-c09c656a8cb5
+                - 0e19b33c-f63d-410f-be1a-4387ff039be9
         status: 200 OK
         code: 200
-        duration: 23.335729ms
+        duration: 22.923479ms
     - id: 8
       request:
         proto: HTTP/1.1
@@ -446,7 +446,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124
+        url: http://localhost:9393/api/instances/126
         method: GET
       response:
         proto: HTTP/1.1
@@ -454,14 +454,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 821
+        content_length: 840
         uncompressed: false
-        body: '{"id":124,"name":"TestAccAlarmsDataSource_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["vcr-test"],"providerid":"773ee740-9a71-4c82-8a2f-017033ba0a28","ready":true,"backend":"rabbitmq","nodes":1,"url":"amqps://oktdloom:***@dev-tiny-azure-quail.rmq4.dev.cloudamqp.com/oktdloom","apikey":"REDACTED","urls":{"external":"amqps://oktdloom:***@dev-tiny-azure-quail.rmq4.dev.cloudamqp.com/oktdloom","internal":"amqp://oktdloom:***@dev-tiny-azure-quail.in.rmq4.dev.cloudamqp.com/oktdloom"},"rmq_version":"4.4.1","cluster_name":"dev-tiny-azure-quail","hostname_external":"dev-tiny-azure-quail.rmq4.dev.cloudamqp.com","hostname_internal":"dev-tiny-azure-quail.in.rmq4.dev.cloudamqp.com"}'
+        body: '{"id":126,"name":"TestAccAlarmsDataSource_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["vcr-test"],"providerid":"94705a5f-0f43-466f-8612-11104abf7c0c","ready":true,"backend":"rabbitmq","nodes":1,"url":"amqps://aecgdtpz:***@dev-athletic-maroon-clam.rmq.dev.cloudamqp.com/aecgdtpz","apikey":"REDACTED","urls":{"external":"amqps://aecgdtpz:***@dev-athletic-maroon-clam.rmq.dev.cloudamqp.com/aecgdtpz","internal":"amqp://aecgdtpz:***@dev-athletic-maroon-clam.in.rmq.dev.cloudamqp.com/aecgdtpz"},"rmq_version":"4.4.1","cluster_name":"dev-athletic-maroon-clam","hostname_external":"dev-athletic-maroon-clam.rmq.dev.cloudamqp.com","hostname_internal":"dev-athletic-maroon-clam.in.rmq.dev.cloudamqp.com"}'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "821"
+                - "840"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -477,10 +477,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 3b04cabb-8329-42cd-8b73-1694ba2cdc47
+                - b377ba9a-f0f0-4543-9ad2-a249263d0cd1
         status: 200 OK
         code: 200
-        duration: 19.56979ms
+        duration: 16.287688ms
     - id: 9
       request:
         proto: HTTP/1.1
@@ -499,7 +499,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms/recipients
+        url: http://localhost:9393/api/instances/126/alarms/recipients
         method: GET
       response:
         proto: HTTP/1.1
@@ -509,7 +509,7 @@ interactions:
         trailer: {}
         content_length: 107
         uncompressed: false
-        body: '[{"id":110,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
+        body: '[{"id":112,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
         headers:
             Cache-Control:
                 - no-cache
@@ -530,10 +530,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 4c8af2bb-057f-4ffa-bc30-58448719f0d0
+                - be08953d-f6fb-4877-a846-a179df6471b8
         status: 200 OK
         code: 200
-        duration: 25.318388ms
+        duration: 16.488257ms
     - id: 10
       request:
         proto: HTTP/1.1
@@ -546,7 +546,7 @@ interactions:
         remote_addr: ""
         request_uri: ""
         body: |
-            {"type":"queue","enabled":false,"reminder_interval":600,"value_threshold":100,"time_threshold":120,"vhost_regex":"prod.*","queue_regex":"orders","message_type":"ready","recipients":[110]}
+            {"type":"queue","enabled":false,"reminder_interval":600,"value_threshold":100,"time_threshold":120,"vhost_regex":"prod.*","queue_regex":"orders","message_type":"ready","recipients":[112]}
         form: {}
         headers:
             Authorization:
@@ -555,7 +555,7 @@ interactions:
                 - application/json
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
+        url: http://localhost:9393/api/instances/126/alarms
         method: POST
       response:
         proto: HTTP/1.1
@@ -565,7 +565,7 @@ interactions:
         trailer: {}
         content_length: 196
         uncompressed: false
-        body: '{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}'
+        body: '{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false}'
         headers:
             Cache-Control:
                 - no-cache
@@ -586,44 +586,47 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 45a2ec8e-61ac-4f31-8031-8b26c67aecad
+                - 89e3979e-5675-4320-a198-11f4ffb053e4
         status: 201 Created
         code: 201
-        duration: 63.398955ms
+        duration: 37.900101ms
     - id: 11
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 0
+        content_length: 200
         transfer_encoding: []
         trailer: {}
         host: localhost:9393
         remote_addr: ""
         request_uri: ""
-        body: ""
+        body: |
+            {"type":"disk_auto_resize","enabled":true,"reminder_interval":0,"value_threshold":5,"value_calculation":"percentage","time_threshold":600,"allow_downtime":true,"max_disk_size":500,"recipients":[112]}
         form: {}
         headers:
             Authorization:
                 - REDACTED
+            Content-Type:
+                - application/json
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
-        method: GET
+        url: http://localhost:9393/api/instances/126/alarms
+        method: POST
       response:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 281
+        content_length: 186
         uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
+        body: '{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "281"
+                - "186"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -639,10 +642,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 64a986c7-3d1a-4a7b-a84a-c233b8670cc4
-        status: 200 OK
-        code: 200
-        duration: 56.677747ms
+                - 0fdc9105-cc6a-4e30-96a0-f4ed56c642ad
+        status: 201 Created
+        code: 201
+        duration: 33.376899ms
     - id: 12
       request:
         proto: HTTP/1.1
@@ -661,7 +664,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
+        url: http://localhost:9393/api/instances/126/alarms
         method: GET
       response:
         proto: HTTP/1.1
@@ -669,14 +672,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 281
+        content_length: 468
         uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "281"
+                - "468"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -692,10 +695,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - c73c98df-e993-4a3f-a74d-96da6244d868
+                - af3a8333-604a-48f4-91d5-6e645ddd7b86
         status: 200 OK
         code: 200
-        duration: 64.778983ms
+        duration: 40.924623ms
     - id: 13
       request:
         proto: HTTP/1.1
@@ -714,7 +717,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms/recipients
+        url: http://localhost:9393/api/instances/126/alarms
         method: GET
       response:
         proto: HTTP/1.1
@@ -722,14 +725,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 107
+        content_length: 468
         uncompressed: false
-        body: '[{"id":110,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "107"
+                - "468"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -745,10 +748,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 7a45df53-2cb8-4ce8-b415-bbc03e204a9e
+                - 7a86d30e-6b0c-4d42-bb28-7fa177f17455
         status: 200 OK
         code: 200
-        duration: 36.24713ms
+        duration: 50.033443ms
     - id: 14
       request:
         proto: HTTP/1.1
@@ -767,7 +770,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
+        url: http://localhost:9393/api/instances/126/alarms
         method: GET
       response:
         proto: HTTP/1.1
@@ -775,14 +778,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 281
+        content_length: 468
         uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "281"
+                - "468"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -798,10 +801,10 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 2be0a2c7-032b-455c-b802-e3eb9f4347bb
+                - 9558bebd-5aa5-4736-8d66-e4ef5600fd78
         status: 200 OK
         code: 200
-        duration: 40.736037ms
+        duration: 52.845043ms
     - id: 15
       request:
         proto: HTTP/1.1
@@ -820,113 +823,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
-        method: GET
-      response:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        transfer_encoding: []
-        trailer: {}
-        content_length: 281
-        uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
-        headers:
-            Cache-Control:
-                - no-cache
-            Content-Length:
-                - "281"
-            Content-Type:
-                - application/json
-            Cross-Origin-Opener-Policy:
-                - same-origin
-            Cross-Origin-Resource-Policy:
-                - same-site
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-            Set-Cookie:
-                - REDACTED
-            Vary:
-                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
-            X-Content-Type-Options:
-                - nosniff
-            X-Request-Id:
-                - 31f00bde-2527-4950-bb45-b193d20e643b
-        status: 200 OK
-        code: 200
-        duration: 42.306867ms
-    - id: 16
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        transfer_encoding: []
-        trailer: {}
-        host: localhost:9393
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
-        headers:
-            Authorization:
-                - REDACTED
-            User-Agent:
-                - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124
-        method: GET
-      response:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        transfer_encoding: []
-        trailer: {}
-        content_length: 821
-        uncompressed: false
-        body: '{"id":124,"name":"TestAccAlarmsDataSource_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["vcr-test"],"providerid":"773ee740-9a71-4c82-8a2f-017033ba0a28","ready":true,"backend":"rabbitmq","nodes":1,"url":"amqps://oktdloom:***@dev-tiny-azure-quail.rmq4.dev.cloudamqp.com/oktdloom","apikey":"REDACTED","urls":{"external":"amqps://oktdloom:***@dev-tiny-azure-quail.rmq4.dev.cloudamqp.com/oktdloom","internal":"amqp://oktdloom:***@dev-tiny-azure-quail.in.rmq4.dev.cloudamqp.com/oktdloom"},"rmq_version":"4.4.1","cluster_name":"dev-tiny-azure-quail","hostname_external":"dev-tiny-azure-quail.rmq4.dev.cloudamqp.com","hostname_internal":"dev-tiny-azure-quail.in.rmq4.dev.cloudamqp.com"}'
-        headers:
-            Cache-Control:
-                - no-cache
-            Content-Length:
-                - "821"
-            Content-Type:
-                - application/json
-            Cross-Origin-Opener-Policy:
-                - same-origin
-            Cross-Origin-Resource-Policy:
-                - same-site
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-            Set-Cookie:
-                - REDACTED
-            Vary:
-                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
-            X-Content-Type-Options:
-                - nosniff
-            X-Request-Id:
-                - 0ac21e58-ce1d-47c2-a0f3-04f399d4865f
-        status: 200 OK
-        code: 200
-        duration: 21.842145ms
-    - id: 17
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        transfer_encoding: []
-        trailer: {}
-        host: localhost:9393
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
-        headers:
-            Authorization:
-                - REDACTED
-            User-Agent:
-                - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms/recipients
+        url: http://localhost:9393/api/instances/126/alarms/recipients
         method: GET
       response:
         proto: HTTP/1.1
@@ -936,7 +833,7 @@ interactions:
         trailer: {}
         content_length: 107
         uncompressed: false
-        body: '[{"id":110,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
+        body: '[{"id":112,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
         headers:
             Cache-Control:
                 - no-cache
@@ -957,10 +854,116 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 24bd12ba-ce25-48da-a549-ea1a8c6478f4
+                - 52933371-27d0-40ba-a55f-33fa1995993e
         status: 200 OK
         code: 200
-        duration: 18.874555ms
+        duration: 22.676432ms
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126/alarms
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 468
+        uncompressed: false
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 43fd3b4c-ffe2-4fc1-af30-59e369e5027b
+        status: 200 OK
+        code: 200
+        duration: 37.287433ms
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126/alarms
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 468
+        uncompressed: false
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 435dc8d4-cadb-4412-902c-580cbdf9f867
+        status: 200 OK
+        code: 200
+        duration: 39.10209ms
     - id: 18
       request:
         proto: HTTP/1.1
@@ -979,7 +982,166 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms/121
+        url: http://localhost:9393/api/instances/126/alarms
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 468
+        uncompressed: false
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 6c563a29-3bdb-4b6a-88c9-94c82c69bb30
+        status: 200 OK
+        code: 200
+        duration: 50.64054ms
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 840
+        uncompressed: false
+        body: '{"id":126,"name":"TestAccAlarmsDataSource_Basic","plan":"bunny-1","region":"amazon-web-services::us-east-1","tags":["vcr-test"],"providerid":"94705a5f-0f43-466f-8612-11104abf7c0c","ready":true,"backend":"rabbitmq","nodes":1,"url":"amqps://aecgdtpz:***@dev-athletic-maroon-clam.rmq.dev.cloudamqp.com/aecgdtpz","apikey":"REDACTED","urls":{"external":"amqps://aecgdtpz:***@dev-athletic-maroon-clam.rmq.dev.cloudamqp.com/aecgdtpz","internal":"amqp://aecgdtpz:***@dev-athletic-maroon-clam.in.rmq.dev.cloudamqp.com/aecgdtpz"},"rmq_version":"4.4.1","cluster_name":"dev-athletic-maroon-clam","hostname_external":"dev-athletic-maroon-clam.rmq.dev.cloudamqp.com","hostname_internal":"dev-athletic-maroon-clam.in.rmq.dev.cloudamqp.com"}'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "840"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 20ef0582-602e-4780-9b5e-5e7d26876e1f
+        status: 200 OK
+        code: 200
+        duration: 18.976996ms
+    - id: 20
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126/alarms/recipients
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 107
+        uncompressed: false
+        body: '[{"id":112,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "107"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 9f3e15d9-7848-4b72-a8cb-eed326eca11a
+        status: 200 OK
+        code: 200
+        duration: 20.289835ms
+    - id: 21
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126/alarms/126
         method: GET
       response:
         proto: HTTP/1.1
@@ -989,7 +1151,7 @@ interactions:
         trailer: {}
         content_length: 196
         uncompressed: false
-        body: '{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}'
+        body: '{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false}'
         headers:
             Cache-Control:
                 - no-cache
@@ -1010,11 +1172,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 4b0ee8c2-82e8-4090-84f5-82c2fb50369e
+                - d5c67148-11c0-482e-970e-95430a0253c7
         status: 200 OK
         code: 200
-        duration: 17.29576ms
-    - id: 19
+        duration: 19.554166ms
+    - id: 22
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1032,7 +1194,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
+        url: http://localhost:9393/api/instances/126/alarms/127
         method: GET
       response:
         proto: HTTP/1.1
@@ -1040,14 +1202,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 281
+        content_length: 186
         uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
+        body: '{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "281"
+                - "186"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -1063,11 +1225,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - bf3e653e-e732-4e4a-ad79-5a27c38831e2
+                - 8c2bbe0e-0a1a-4f0d-9111-5744db04083c
         status: 200 OK
         code: 200
-        duration: 29.553524ms
-    - id: 20
+        duration: 19.837281ms
+    - id: 23
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1085,7 +1247,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
+        url: http://localhost:9393/api/instances/126/alarms
         method: GET
       response:
         proto: HTTP/1.1
@@ -1093,14 +1255,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 281
+        content_length: 468
         uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "281"
+                - "468"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -1116,11 +1278,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 5c2f4bcb-e841-4378-a5c7-169b38817070
+                - 54b7820c-bf6a-4daa-9970-4ea534677532
         status: 200 OK
         code: 200
-        duration: 32.19543ms
-    - id: 21
+        duration: 44.623167ms
+    - id: 24
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1138,7 +1300,113 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms/recipients
+        url: http://localhost:9393/api/instances/126/alarms
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 468
+        uncompressed: false
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 9f7b4944-b9cc-4d5f-981c-2f9ff0a02aea
+        status: 200 OK
+        code: 200
+        duration: 49.827564ms
+    - id: 25
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126/alarms
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 468
+        uncompressed: false
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 2d264709-9165-4960-9383-c988081e3c24
+        status: 200 OK
+        code: 200
+        duration: 51.751197ms
+    - id: 26
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126/alarms/recipients
         method: GET
       response:
         proto: HTTP/1.1
@@ -1148,7 +1416,7 @@ interactions:
         trailer: {}
         content_length: 107
         uncompressed: false
-        body: '[{"id":110,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
+        body: '[{"id":112,"type":"email","value":"tobias@84codes.com","name":"Default","options":null,"last_status":null}]'
         headers:
             Cache-Control:
                 - no-cache
@@ -1169,11 +1437,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 24ff1262-d716-4a36-8fb0-7c0a92a664cb
+                - 77dce451-19d7-4903-95bb-286637eae024
         status: 200 OK
         code: 200
-        duration: 17.086414ms
-    - id: 22
+        duration: 21.144179ms
+    - id: 27
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1191,7 +1459,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
+        url: http://localhost:9393/api/instances/126/alarms
         method: GET
       response:
         proto: HTTP/1.1
@@ -1199,14 +1467,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 281
+        content_length: 468
         uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "281"
+                - "468"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -1222,11 +1490,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 313317dc-a214-4ff3-9e9f-55c22b2370bb
+                - 6784b5e7-eba0-4463-b0c7-22ec64c48b49
         status: 200 OK
         code: 200
-        duration: 28.208842ms
-    - id: 23
+        duration: 36.922956ms
+    - id: 28
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1244,7 +1512,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms
+        url: http://localhost:9393/api/instances/126/alarms
         method: GET
       response:
         proto: HTTP/1.1
@@ -1252,14 +1520,14 @@ interactions:
         proto_minor: 1
         transfer_encoding: []
         trailer: {}
-        content_length: 281
+        content_length: 468
         uncompressed: false
-        body: '[{"reminder_interval":null,"id":120,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":121,"type":"queue","recipients":[110],"enabled":false}]'
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
         headers:
             Cache-Control:
                 - no-cache
             Content-Length:
-                - "281"
+                - "468"
             Content-Type:
                 - application/json
             Cross-Origin-Opener-Policy:
@@ -1275,11 +1543,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - d46c6c93-548d-49b6-ab5e-a41c91718a00
+                - 6d4cd3ee-83aa-4c99-b4be-b310509de63b
         status: 200 OK
         code: 200
-        duration: 29.330433ms
-    - id: 24
+        duration: 40.653851ms
+    - id: 29
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1297,7 +1565,60 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124/alarms/121
+        url: http://localhost:9393/api/instances/126/alarms
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 468
+        uncompressed: false
+        body: '[{"reminder_interval":null,"id":125,"type":"notice","recipients":[],"enabled":true},{"time_threshold":120,"value_threshold":100,"queue_regex":"orders","vhost_regex":"prod.*","message_type":"ready","reminder_interval":600,"id":126,"type":"queue","recipients":[112],"enabled":false},{"time_threshold":600,"value_threshold":5,"value_calculation":"percentage","allow_downtime":true,"max_disk_size":500,"id":127,"type":"disk_auto_resize","recipients":[112],"enabled":true}]'
+        headers:
+            Cache-Control:
+                - no-cache
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - 1acfcffd-8627-4151-bfb8-0345fe0d9e07
+        status: 200 OK
+        code: 200
+        duration: 43.231358ms
+    - id: 30
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126/alarms/127
         method: DELETE
       response:
         proto: HTTP/1.1
@@ -1324,11 +1645,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - a091be95-21c0-4e30-9996-64e554e310ff
+                - 92339ec7-f4d2-4d9f-b097-075e2df35af6
         status: 204 No Content
         code: 204
-        duration: 22.929852ms
-    - id: 25
+        duration: 29.888351ms
+    - id: 31
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1346,7 +1667,7 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124?keep_vpc=false
+        url: http://localhost:9393/api/instances/126/alarms/126
         method: DELETE
       response:
         proto: HTTP/1.1
@@ -1373,11 +1694,11 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 3aa6e9a2-ae88-4e48-81b9-e5bf3a892b6c
+                - a356ba83-1e80-497f-b3c0-43394863e1c3
         status: 204 No Content
         code: 204
-        duration: 67.716486ms
-    - id: 26
+        duration: 20.606103ms
+    - id: 32
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -1395,7 +1716,56 @@ interactions:
                 - REDACTED
             User-Agent:
                 - terraform-provider-cloudamqp_v1.0
-        url: http://localhost:9393/api/instances/124
+        url: http://localhost:9393/api/instances/126?keep_vpc=false
+        method: DELETE
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 0
+        uncompressed: false
+        body: ""
+        headers:
+            Cache-Control:
+                - no-cache
+            Cross-Origin-Opener-Policy:
+                - same-origin
+            Cross-Origin-Resource-Policy:
+                - same-site
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Set-Cookie:
+                - REDACTED
+            Vary:
+                - Sec-Fetch-Site, Sec-Fetch-Mode, Sec-Fetch-Dest
+            X-Content-Type-Options:
+                - nosniff
+            X-Request-Id:
+                - f57f2619-96b1-4f7d-bdb2-c70e54c3835d
+        status: 204 No Content
+        code: 204
+        duration: 50.765115ms
+    - id: 33
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: localhost:9393
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            Authorization:
+                - REDACTED
+            User-Agent:
+                - terraform-provider-cloudamqp_v1.0
+        url: http://localhost:9393/api/instances/126
         method: GET
       response:
         proto: HTTP/1.1
@@ -1426,7 +1796,7 @@ interactions:
             X-Content-Type-Options:
                 - nosniff
             X-Request-Id:
-                - 821b2580-02aa-449f-bc33-4efa18d80122
+                - 2cc637b4-9e9c-4c9d-aa50-402f6f660d72
         status: 404 Not Found
         code: 404
-        duration: 9.495121ms
+        duration: 7.719477ms

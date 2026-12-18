@@ -40,6 +40,8 @@ func newFakeAlarmsAPI(t *testing.T) (*fakeAlarmsAPI, *httptest.Server) {
 		{"id": 4, "type": "disk", "enabled": true, "value_threshold": 5, "value_calculation": "percentage",
 			"time_threshold": 600, "recipients": []int{}},
 		{"id": 5, "type": "cpu", "enabled": false, "value_threshold": 80, "time_threshold": 300},
+		{"id": 6, "type": "disk_auto_resize", "enabled": true, "value_threshold": 10, "value_calculation": "percentage",
+			"time_threshold": 600, "allow_downtime": true, "max_disk_size": 500, "recipients": []int{11}},
 	}}
 	server := httptest.NewServer(http.HandlerFunc(fake.handle))
 	t.Cleanup(server.Close)
@@ -93,7 +95,7 @@ func alarmsUnitTest(t *testing.T, steps []resource.TestStep) {
 }
 
 // TestAlarmsDataSource_All: all alarms are listed in API order. Fields left out by the API are
-// stored as zero values.
+// stored as zero values, except allow_downtime and max_disk_size that stay null.
 func TestAlarmsDataSource_All(t *testing.T) {
 	t.Parallel()
 	_, server := newFakeAlarmsAPI(t)
@@ -105,7 +107,7 @@ func TestAlarmsDataSource_All(t *testing.T) {
 				resource.TestCheckResourceAttr(alarmsDataSourceName, "id", fmt.Sprintf("%d.alarms", alarmsTestInstanceID)),
 				resource.TestCheckResourceAttr(alarmsDataSourceName, "instance_id", fmt.Sprint(alarmsTestInstanceID)),
 				resource.TestCheckNoResourceAttr(alarmsDataSourceName, "type"),
-				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.#", "5"),
+				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.#", "6"),
 				// All fields set
 				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.2.alarm_id", "3"),
 				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.2.type", "queue"),
@@ -130,6 +132,14 @@ func TestAlarmsDataSource_All(t *testing.T) {
 				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.1.queue_regex", ""),
 				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.1.message_type", ""),
 				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.4.recipients.#", "0"),
+				resource.TestCheckNoResourceAttr(alarmsDataSourceName, "alarms.1.allow_downtime"),
+				resource.TestCheckNoResourceAttr(alarmsDataSourceName, "alarms.1.max_disk_size"),
+				resource.TestCheckNoResourceAttr(alarmsDataSourceName, "alarms.3.allow_downtime"),
+				resource.TestCheckNoResourceAttr(alarmsDataSourceName, "alarms.3.max_disk_size"),
+				// Disk auto resize fields
+				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.5.type", "disk_auto_resize"),
+				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.5.allow_downtime", "true"),
+				resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.5.max_disk_size", "500"),
 			),
 		},
 	})
