@@ -97,8 +97,8 @@ resource "cloudamqp_security_firewall" "this" {
 Top level argument reference
 
 * `instance_id` - (Required) The CloudAMQP instance ID.
-* `rules`       - (Required) An array of rules, minimum of 1 needs to be configured. Each `rules`
-                  block consists of the field documented below.
+* `rules`       - (Optional) An array of rules. Each `rules` block consists of the field
+                  documented below. No rules closes the firewall, see [Close the firewall].
 * `sleep`       - (Optional) Configurable sleep time in seconds between retries for firewall
                   configuration. Default set to 30 seconds.
 * `timeout`     - (Optional) Configurable timeout time in seconds for firewall configuration.
@@ -167,6 +167,22 @@ Or use Terraform CLI:
 
 `terraform import cloudamqp_security_firewall.firewall <instance_id>`
 
+## Close the firewall
+
+Leave out all `rules` blocks to close the firewall for all traffic.
+
+```hcl
+resource "cloudamqp_security_firewall" "this" {
+  instance_id = cloudamqp_instance.instance.id
+}
+```
+
+If all rules are removed outside of Terraform, the next plan shows an update in place that adds the
+rules from the configuration again.
+
+Destroying the resource also closes the firewall, see [Destroy the resource]. Leave out the rules to
+keep the closed firewall managed by Terraform, or remove the resource to stop managing it.
+
 ## Destroy the resource
 
 From [v1.33.0] when destroying this resource the firewall on the servers will be removed. I.e. the
@@ -185,8 +201,8 @@ rules {
 
 ## Enable faster instance destroy
 
-When running `terraform destroy` this resource will try to configure the firewall with default rules
-before deleting `cloudamqp_instance`. This is not necessary since the servers will be deleted.
+When running `terraform destroy` this resource will try to close the firewall before deleting
+`cloudamqp_instance`. This is not necessary since the servers will be deleted.
 
 Set `enable_faster_instance_destroy` to ***true*** in the provider configuration to skip this.
 
@@ -243,6 +259,8 @@ The provider from [v1.15.2] will start to warn about using this.
 
  </details>
 
+[Close the firewall]: #close-the-firewall
+[Destroy the resource]: #destroy-the-resource
 [CloudAMQP API list instances]: https://docs.cloudamqp.com/index.html#tag/instances/get/instances
 [v1.15.1]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.15.1
 [v1.15.2]: https://github.com/cloudamqp/terraform-provider-cloudamqp/releases/tag/v1.15.2
