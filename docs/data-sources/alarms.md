@@ -30,11 +30,16 @@ data "cloudamqp_alarms" "queue_alarms" {
 
 All attributes are computed.
 
+* `id`     - The identifier for this data source. Formatted as `<instance_id>.alarms`, or
+             `<instance_id>.<type>.alarms` when `type` is set.
 * `alarms` - List of alarms (see [below for nested schema](#nestedatt--alarms))
 
 <a id="nestedatt--alarms"></a>
 
 ### Nested Schema for `alarms`
+
+Attributes that do not apply to the alarm type are `0` or empty, except `allow_downtime` and
+`max_disk_size` that are `null`.
 
 * `alarm_id`            - The alarm identifier.
 * `type`                - The type of the alarm.
@@ -45,8 +50,8 @@ All attributes are computed.
 * `time_threshold`      - The time interval (in seconds) the `value_threshold` should be active
                           before triggering an alarm.
 * `queue_regex`         - Regular expression for which queue to check.
-* `vhost_regex`         - Regular expression for which vhost to check
-* `recipients`          - Identifier for recipient to be notified.
+* `vhost_regex`         - Regular expression for which vhost to check.
+* `recipients`          - Identifiers for recipients to be notified.
 * `message_type`        - Message type `(total, unacked, ready)` used by queue alarm type.
 
 Specific attributes for `disk` and `disk_auto_resize` alarms
