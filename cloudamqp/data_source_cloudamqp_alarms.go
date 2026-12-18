@@ -131,7 +131,7 @@ func (d *alarmsDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 
 	values := make([]attr.Value, 0, len(filtered))
 	for _, a := range filtered {
-		obj, diags := alarmObjectValue(ctx, alarmObjectType.AttrTypes, a)
+		obj, diags := alarmObjectValue(ctx, a)
 		resp.Diagnostics.Append(diags...)
 		if resp.Diagnostics.HasError() {
 			return
@@ -149,7 +149,7 @@ func (d *alarmsDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
-func alarmObjectValue(ctx context.Context, attrTypes map[string]attr.Type, data model.AlarmResponse) (types.Object, diag.Diagnostics) {
+func alarmObjectValue(ctx context.Context, data model.AlarmResponse) (types.Object, diag.Diagnostics) {
 	reminder := int64(0)
 	if data.ReminderInterval != nil {
 		reminder = *data.ReminderInterval
@@ -187,7 +187,7 @@ func alarmObjectValue(ctx context.Context, attrTypes map[string]attr.Type, data 
 		return types.Object{}, diags
 	}
 
-	obj, objDiags := types.ObjectValue(attrTypes, map[string]attr.Value{
+	obj, objDiags := types.ObjectValue(alarmObjectType.AttrTypes, map[string]attr.Value{
 		"alarm_id":          types.Int64Value(data.ID),
 		"type":              types.StringValue(data.Type),
 		"enabled":           types.BoolValue(data.Enabled),

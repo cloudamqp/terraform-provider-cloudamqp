@@ -202,7 +202,7 @@ func TestAlarmsDataSource_InvalidType(t *testing.T) {
 }
 
 // TestAlarmsDataSource_InstanceGone: when the instance is deleted, the API responds 404 and the
-// list is empty.
+// list is empty. Keeps SDK v2 behavior: callWithRetry treats 404 as no data.
 func TestAlarmsDataSource_InstanceGone(t *testing.T) {
 	t.Parallel()
 	fake, server := newFakeAlarmsAPI(t)
