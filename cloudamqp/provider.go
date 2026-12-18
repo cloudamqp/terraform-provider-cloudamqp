@@ -100,6 +100,7 @@ func (p *cloudamqpProvider) DataSources(_ context.Context) []func() datasource.D
 		NewAccountDataSource,
 		NewAccountVpcsDataSource,
 		NewAlarmDataSource,
+		NewAlarmsDataSource,
 		NewNotificationDataSource,
 		NewPluginsCommunityDataSource,
 		NewPluginsDataSource,
@@ -168,7 +169,6 @@ func Provider(v string, client *http.Client) *schemaSdk.Provider {
 			},
 		},
 		DataSourcesMap: map[string]*schemaSdk.Resource{
-			"cloudamqp_alarms":        dataSourceAlarms(),
 			"cloudamqp_credentials":   dataSourceCredentials(),
 			"cloudamqp_instance":      dataSourceInstance(),
 			"cloudamqp_nodes":         dataSourceNodes(),
