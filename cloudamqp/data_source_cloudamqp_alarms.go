@@ -3,6 +3,7 @@ package cloudamqp
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/cloudamqp/terraform-provider-cloudamqp/api"
 	model "github.com/cloudamqp/terraform-provider-cloudamqp/api/models/monitoring"
@@ -109,7 +110,10 @@ func (d *alarmsDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 	}
 
 	instanceID := state.InstanceID.ValueInt64()
-	data, err := d.client.ListAlarms(ctx, instanceID)
+	timeoutCtx, cancel := context.WithTimeout(ctx, 5*time.Minute)
+	defer cancel()
+
+	data, err := d.client.ListAlarms(timeoutCtx, instanceID)
 	if err != nil {
 		resp.Diagnostics.AddError("Failed to List Alarms", err.Error())
 		return

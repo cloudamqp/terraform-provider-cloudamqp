@@ -26,6 +26,7 @@ type fakeAlarmsAPI struct {
 	alarms    []map[string]any
 	gone      bool           // the instance is deleted, everything responds 404
 	failRead  map[string]any // body of a 400 response to the alarm list
+	busy      int            // number of 503 responses before the alarm list succeeds
 	fakePaths []string
 }
 
@@ -63,6 +64,11 @@ func (f *fakeAlarmsAPI) handle(w http.ResponseWriter, r *http.Request) {
 
 	switch {
 	case r.Method == http.MethodGet && r.URL.Path == fmt.Sprintf("/api/instances/%d/alarms", alarmsTestInstanceID):
+		if f.busy > 0 {
+			f.busy--
+			writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "service unavailable"})
+			return
+		}
 		if f.failRead != nil {
 			writeJSON(w, http.StatusBadRequest, f.failRead)
 			return
@@ -229,6 +235,21 @@ func TestAlarmsDataSource_ReadError(t *testing.T) {
 		{
 			Config:      alarmsDataSourceConfig(server.URL, ""),
 			ExpectError: regexp.MustCompile(`Instance\s+is\s+not\s+ready`),
+		},
+	})
+}
+
+// TestAlarmsDataSource_RetryServiceUnavailable: a 503 is retried. callWithRetry only retries 503
+// and 429 when the context has a deadline.
+func TestAlarmsDataSource_RetryServiceUnavailable(t *testing.T) {
+	t.Parallel()
+	fake, server := newFakeAlarmsAPI(t)
+	fake.busy = 1
+
+	alarmsUnitTest(t, []resource.TestStep{
+		{
+			Config: alarmsDataSourceConfig(server.URL, ""),
+			Check:  resource.TestCheckResourceAttr(alarmsDataSourceName, "alarms.#", "6"),
 		},
 	})
 }
