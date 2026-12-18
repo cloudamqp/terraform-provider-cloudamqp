@@ -11,6 +11,7 @@ FEATURES:
     * `cloudamqp_extra_disk_size` ([#592])
   * Data sources:
     * `cloudamqp_plugins` and `cloudamqp_plugins_community` ([#568])
+    * `cloudamqp_alarms` ([#593])
 
 IMPROVEMENTS:
 
@@ -22,6 +23,7 @@ IMPROVEMENTS:
 * resource/cloudamqp_extra_disk_size: Changing only `allow_downtime`, `sleep` or `timeout` no longer calls the backend ([#592])
 * resource/cloudamqp_extra_disk_size: Apply fails when the nodes do not get the requested size, for example after an aborted resize ([#592])
 * resource/cloudamqp_extra_disk_size: `extra_disk_size` and `timeout` are validated at plan time ([#592])
+* data-source/cloudamqp_alarms: Added `allow_downtime` and `max_disk_size` to each alarm ([#593])
 
 BUG FIXES:
 
@@ -32,6 +34,7 @@ BUG FIXES:
 [#568]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/568
 [#569]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/569
 [#592]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/592
+[#593]: https://github.com/cloudamqp/terraform-provider-cloudamqp/pull/593
 
 ## 1.53.0 (13 Nov, 2026)
 
