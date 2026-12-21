@@ -11,7 +11,6 @@ import (
 	"github.com/cloudamqp/terraform-provider-cloudamqp/cloudamqp/utils/validators"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
-	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -30,6 +29,7 @@ var (
 	_ resource.Resource                = &firewallResource{}
 	_ resource.ResourceWithConfigure   = &firewallResource{}
 	_ resource.ResourceWithImportState = &firewallResource{}
+	_ resource.ResourceWithModifyPlan  = &firewallResource{}
 )
 
 type firewallResource struct {
@@ -98,10 +98,7 @@ func (r *firewallResource) Schema(ctx context.Context, req resource.SchemaReques
 		},
 		Blocks: map[string]schema.Block{
 			"rules": schema.SetNestedBlock{
-				Description: "Firewall rules for the instance",
-				Validators: []validator.Set{
-					setvalidator.IsRequired(),
-				},
+				Description: "Firewall rules for the instance, no rules closes the firewall",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"ip": schema.StringAttribute{
@@ -178,6 +175,34 @@ func (r *firewallResource) ImportState(ctx context.Context, req resource.ImportS
 	resp.State.SetAttribute(ctx, path.Root("timeout"), int64(1800))
 }
 
+// ModifyPlan warns when the plan closes the firewall. Only on the change, not on every plan of a
+// firewall that is already closed.
+func (r *firewallResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if req.Plan.Raw.IsNull() {
+		return
+	}
+
+	var planRules types.Set
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("rules"), &planRules)...)
+	if resp.Diagnostics.HasError() || planRules.IsUnknown() || len(planRules.Elements()) > 0 {
+		return
+	}
+
+	if !req.State.Raw.IsNull() {
+		var stateRules types.Set
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("rules"), &stateRules)...)
+		if resp.Diagnostics.HasError() || len(stateRules.Elements()) == 0 {
+			return
+		}
+	}
+
+	resp.Diagnostics.AddAttributeWarning(
+		path.Root("rules"),
+		"Firewall will be closed",
+		"No rules are configured. The firewall will be closed for all traffic.",
+	)
+}
+
 func (r *firewallResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan firewallResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -221,7 +246,7 @@ func (r *firewallResource) Create(ctx context.Context, req resource.CreateReques
 	}
 
 	plan.ID = types.StringValue(strconv.FormatInt(instanceID, 10))
-	normalizeRules(plan.Rules)
+	plan.Rules = normalizeRules(plan.Rules)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 
@@ -247,9 +272,9 @@ func (r *firewallResource) Read(ctx context.Context, req resource.ReadRequest, r
 		return
 	}
 
-	// Resource drift: instance or resource not found, trigger re-creation
+	// Resource drift: instance not found (404 or 410), trigger re-creation
 	if data == nil {
-		tflog.Info(ctx, fmt.Sprintf("firewall settings not found, resource will be recreated: %d", instanceID))
+		tflog.Info(ctx, fmt.Sprintf("instance not found (404 or 410), firewall will be recreated: %d", instanceID))
 		resp.State.RemoveResource(ctx)
 		return
 	}
@@ -323,6 +348,7 @@ func (r *firewallResource) Update(ctx context.Context, req resource.UpdateReques
 
 	if !rulesChanged {
 		tflog.Info(ctx, fmt.Sprintf("only sleep/timeout changed for instance %d, skipping API call", instanceID))
+		plan.Rules = normalizeRules(plan.Rules)
 		resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 		return
 	}
@@ -355,7 +381,7 @@ func (r *firewallResource) Update(ctx context.Context, req resource.UpdateReques
 		return
 	}
 
-	normalizeRules(plan.Rules)
+	plan.Rules = normalizeRules(plan.Rules)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 
@@ -430,7 +456,11 @@ func firewallRuleRequests(ctx context.Context, rules []ruleResourceModel) []mode
 
 // normalizeRules ensures services and ports are always known (empty list) in state,
 // preventing "unknown value after apply" errors when optional attributes are omitted.
-func normalizeRules(rules []ruleResourceModel) {
+// No rules is saved as an empty set, a nil slice would be saved as null.
+func normalizeRules(rules []ruleResourceModel) []ruleResourceModel {
+	if rules == nil {
+		return []ruleResourceModel{}
+	}
 	emptyStrings := types.ListValueMust(types.StringType, []attr.Value{})
 	emptyInt64s := types.ListValueMust(types.Int64Type, []attr.Value{})
 	for i := range rules {
@@ -441,6 +471,7 @@ func normalizeRules(rules []ruleResourceModel) {
 			rules[i].Ports = emptyInt64s
 		}
 	}
+	return rules
 }
 
 // portNotServiceValidator validates that ports don't include predefined service ports
